@@ -1,0 +1,1121 @@
+<title>EduCore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#0E1525; --ink2:#485167; --ink3:#78819A;
+  --line:#E2E5EB; --line2:#EDEFF3; --accent:#1F4FE0; --accent-ink:#FFFFFF; --accent-soft:#E8EEFD;
+  --good:#17794D; --good-soft:#E3F4EB; --warn:#9A5906; --warn-soft:#FCF0DA; --bad:#B42318; --bad-soft:#FCEBE9;
+  --c2:#86A3F2; --c3:#BCC7DE; --shadow:0 1px 2px rgba(14,21,37,.05); --pop:0 8px 28px rgba(14,21,37,.14);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --r:6px; --r2:10px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A0E18; --surface:#111726; --ink:#E8ECF5; --ink2:#A3ADC2; --ink3:#7A849D;
+  --line:#222B40; --line2:#19213299; --accent:#6C90FF; --accent-ink:#0A0E18; --accent-soft:#16223F;
+  --good:#4CC38A; --good-soft:#12291F; --warn:#E3A33F; --warn-soft:#2B2110; --bad:#F2796F; --bad-soft:#2D1614;
+  --c2:#41599E; --c3:#2C3652; --shadow:none; --pop:0 8px 28px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A0E18; --surface:#111726; --ink:#E8ECF5; --ink2:#A3ADC2; --ink3:#7A849D;
+  --line:#222B40; --line2:#19213299; --accent:#6C90FF; --accent-ink:#0A0E18; --accent-soft:#16223F;
+  --good:#4CC38A; --good-soft:#12291F; --warn:#E3A33F; --warn-soft:#2B2110; --bad:#F2796F; --bad-soft:#2D1614;
+  --c2:#41599E; --c3:#2C3652; --shadow:none; --pop:0 8px 28px rgba(0,0,0,.5); color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:15px;font-weight:600;letter-spacing:-.005em}
+h3{font-size:13px;font-weight:600}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.mono,.num{font-variant-numeric:tabular-nums}.mono{font-family:var(--mono);font-size:12.5px}
+.muted{color:var(--ink2)}.faint{color:var(--ink3)}.small{font-size:12px}
+.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);cursor:pointer;font-weight:500;font-size:13px;box-shadow:var(--shadow);white-space:nowrap}
+.btn:hover{background:var(--bg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent;background:transparent;box-shadow:none}.btn.ghost:hover{background:var(--line2)}
+.btn.danger{color:var(--bad)}
+.btn.sm{height:28px;padding:0 9px;font-size:12px}.btn.lg{height:40px;padding:0 18px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.icon-btn{width:34px;padding:0}
+
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.lbl{font-size:12px;font-weight:500;color:var(--ink2)}
+.input,.select,textarea.input{height:36px;width:100%;padding:0 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+textarea.input{height:auto;padding:8px 10px}
+.input:hover,.select:hover{border-color:var(--c3)}
+.input:focus,.select:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.field.err .input,.field.err .select{border-color:var(--bad)}
+.hint{font-size:12px;color:var(--ink3)}.errmsg{font-size:12px;color:var(--bad);display:none}.field.err .errmsg{display:block}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.check{display:flex;gap:8px;align-items:center;cursor:pointer}
+.check input{width:16px;height:16px;accent-color:var(--accent)}
+
+.pill{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border-radius:99px;font-size:12px;font-weight:500;background:var(--line2);color:var(--ink2);white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.good{background:var(--good-soft);color:var(--good)}.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.info{background:var(--accent-soft);color:var(--accent)}
+.pill.plain::before{display:none}
+.sample{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border:1px dashed var(--warn);color:var(--warn);border-radius:var(--r);font-size:12px;font-weight:500;background:var(--warn-soft)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow)}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel-b{padding:16px}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;text-align:left;font-size:12px;font-weight:500;color:var(--ink2);padding:9px 14px;border-bottom:1px solid var(--line);background:var(--surface);white-space:nowrap}
+th.sort{cursor:pointer;user-select:none}th.sort:hover{color:var(--ink)}
+td{padding:10px 14px;border-bottom:1px solid var(--line2);white-space:nowrap}
+tbody tr:hover{background:var(--bg)}tbody tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+.tbl-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{padding:9px 12px;border:0;background:none;cursor:pointer;color:var(--ink2);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{color:var(--ink)}.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{position:relative;flex:1 1 200px;max-width:320px}.search .ic{position:absolute;left:10px;top:10px;color:var(--ink3)}.search .input{padding-left:32px}
+.bar{height:6px;border-radius:3px;background:var(--line2);overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent)}
+.empty{padding:40px 16px;text-align:center;color:var(--ink2)}.empty h3{color:var(--ink);margin-bottom:4px}
+.skel{background:linear-gradient(90deg,var(--line2),var(--line),var(--line2));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:4px;height:14px}
+@keyframes sk{to{background-position:-200% 0}}
+.alert{display:flex;gap:10px;padding:10px 12px;border-radius:var(--r);font-size:13px;background:var(--accent-soft);color:var(--ink)}
+.alert.warn{background:var(--warn-soft)}.alert.bad{background:var(--bad-soft)}.alert .ic{margin-top:2px}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:8px 16px;font-size:13px}.kv dt{color:var(--ink2)}.kv dd{margin:0}
+</style>
+<style>
+
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100%}
+.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;padding:14px 10px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.logo{width:26px;height:26px;border-radius:6px;background:var(--accent);display:grid;place-items:center;flex:none}
+.logo svg{width:16px;height:16px;fill:none;stroke:var(--accent-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ws{margin:14px 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;gap:2px}
+.ws b{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav{display:flex;flex-direction:column;gap:1px}
+.nav-l{font-size:11px;font-weight:500;color:var(--ink3);padding:12px 10px 4px;letter-spacing:.04em;text-transform:uppercase}
+.nav a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:var(--r);color:var(--ink2);font-weight:500;text-decoration:none}
+.nav a:hover{background:var(--line2);color:var(--ink)}
+.nav a[aria-current=page]{background:var(--accent-soft);color:var(--accent)}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{height:52px;border-bottom:1px solid var(--line);background:var(--surface);display:flex;align-items:center;gap:12px;padding:0 24px;position:sticky;top:0;z-index:5}
+.top .crumb{color:var(--ink3);font-size:13px}.top .crumb b{color:var(--ink);font-weight:500}
+.top .sp{flex:1}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:11px;font-weight:600;flex:none}
+.page{padding:24px;max-width:1280px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.page-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.page-h p{color:var(--ink2);margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow)}
+.stat{padding:14px 16px;border-right:1px solid var(--line);min-width:0}.stat:last-child{border-right:0}
+.stat .k{font-size:12px;color:var(--ink2)}.stat .v{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.stat .d{font-size:12px;color:var(--ink3);margin-top:2px}.d .up{color:var(--good);font-weight:500}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.list>div{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line2)}
+.list>div:last-child{border-bottom:0}
+.bnav{display:none}.mob-only{display:none}
+
+.chart text{fill:var(--ink3);font:11px var(--font)}.chart .grid{stroke:var(--line2)}.chart .axis{stroke:var(--line)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+.scrim{position:fixed;inset:0;background:rgba(8,12,22,.5);display:grid;place-items:center;padding:16px;z-index:50}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--pop);width:100%;max-width:480px;max-height:calc(100% - 32px);overflow:auto}
+.modal-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.modal-b{padding:16px;display:flex;flex-direction:column;gap:14px}
+.modal-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.toasts{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;z-index:60}
+.toast{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:var(--r);box-shadow:var(--pop);font-size:13px;max-width:340px}
+.menu{position:absolute;right:0;top:38px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--pop);min-width:220px;padding:6px;z-index:20}
+.menu button{display:flex;width:100%;gap:8px;align-items:center;padding:8px 10px;border:0;background:none;border-radius:var(--r);cursor:pointer;text-align:left}
+.menu button:hover{background:var(--line2)}.menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+
+.pub-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,4vw);border-bottom:1px solid var(--line);background:var(--surface)}
+.pub-top nav{display:flex;gap:8px;align-items:center}
+.hero{padding:56px max(16px,4vw) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;max-width:1200px;margin:0 auto}
+.hero h1{font-size:38px;line-height:1.12;letter-spacing:-.03em;margin-bottom:14px}
+.hero p.lead{font-size:16px;color:var(--ink2);max-width:46ch}
+.section{padding:40px max(16px,4vw);max-width:1200px;margin:0 auto}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.feat>div{padding:20px 20px 20px 0;border-bottom:1px solid var(--line)}.feat h3{margin:8px 0 4px;font-size:14px}.feat p{color:var(--ink2);font-size:13px}
+.feat .ic{color:var(--accent)}
+.auth{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.auth-l{padding:32px max(16px,5vw);display:flex;flex-direction:column;justify-content:center;max-width:520px;width:100%;margin:0 auto;gap:20px}
+.auth-r{background:var(--accent-soft);padding:40px;display:flex;flex-direction:column;justify-content:center;gap:18px;border-left:1px solid var(--line)}
+.auth-r li{margin:0 0 8px}.auth-r ul{padding-left:18px;margin:0;color:var(--ink2)}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:3px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--accent)}
+.tl{display:flex;flex-direction:column}.tl>div{display:flex;gap:12px;padding-bottom:18px;position:relative}
+.tl>div:not(:last-child)::before{content:"";position:absolute;left:9px;top:20px;bottom:0;width:1px;background:var(--line)}
+.dot{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;background:var(--surface)}
+.dot.done{background:var(--good);border-color:var(--good);color:#fff}.dot.cur{border-color:var(--accent)}
+.dot .ic{width:12px;height:12px;stroke-width:2.5}
+@media (max-width:1020px){.stats{grid-template-columns:repeat(3,1fr)}.stat:nth-child(3){border-right:0}.stat:nth-child(n+4){border-top:1px solid var(--line)}.cols{grid-template-columns:1fr}.cols3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.auth-r{display:none}.auth{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}.side{display:none}
+  .top{padding:0 16px}.mob-only{display:flex}.page{padding:16px 16px 88px;gap:16px}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:8}
+  .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;min-height:56px;font-size:11px;font-weight:500;color:var(--ink3);background:none;border:0;text-decoration:none;cursor:pointer}
+  .bnav [aria-current=page]{color:var(--accent)}.bnav .ic{width:20px;height:20px}
+  .toasts{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .feat{grid-template-columns:1fr}.hero h1{font-size:30px}.grid2{grid-template-columns:1fr}
+  .btn{min-height:40px}.btn.sm{min-height:34px}.input,.select{height:42px}.top .hide-m{display:none}
+  .kv{grid-template-columns:1fr;gap:2px 0}.kv dd{margin-bottom:8px}
+  .rtable thead{display:none}.rtable,.rtable tbody,.rtable tr,.rtable td{display:block;width:100%}
+  .rtable tr{padding:10px 14px;border-bottom:1px solid var(--line2)}.rtable td{border:0;padding:2px 0;white-space:normal;display:flex;justify-content:space-between;gap:12px;text-align:right}
+  .rtable td::before{content:attr(data-l);color:var(--ink3);font-size:12px;text-align:left}
+  .rtable td.r{text-align:right}.rtable td[data-l=""]::before{display:none}
+}
+@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(n){border-right:1px solid var(--line);border-top:1px solid var(--line)}.stat:nth-child(2n){border-right:0}.stat:nth-child(-n+2){border-top:0}.stat:nth-child(5){grid-column:span 2;border-right:0}.pub-top nav .hide-m{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes drawl{to{stroke-dashoffset:0}}
+@keyframes sx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes slide{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+#view>*,.hero>*,.auth-l>*,.auth-r>*,.feat>div{animation:up .4s cubic-bezier(.2,.7,.2,1) both}
+#view>*:nth-child(2),.hero>*:nth-child(2),.feat>div:nth-child(2){animation-delay:.05s}
+#view>*:nth-child(3),.feat>div:nth-child(3){animation-delay:.1s}
+#view>*:nth-child(4),.feat>div:nth-child(4){animation-delay:.15s}
+#view>*:nth-child(n+5),.feat>div:nth-child(n+5){animation-delay:.2s}
+#view>.sk,#view .sk{animation:none}
+.stat{animation:up .45s cubic-bezier(.2,.7,.2,1) both}
+.stat:nth-child(2){animation-delay:.05s}.stat:nth-child(3){animation-delay:.1s}.stat:nth-child(4){animation-delay:.15s}.stat:nth-child(5){animation-delay:.2s}
+@media (prefers-reduced-motion:no-preference){.chart .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:drawl 1s .15s cubic-bezier(.4,0,.2,1) forwards}}
+.chart .ar{animation:fadear .8s .5s both}
+@keyframes fadear{from{opacity:0}to{opacity:.08}}
+.chart rect{transform-box:fill-box;transform-origin:bottom;animation:sy .6s cubic-bezier(.2,.7,.2,1) both}
+.bar>i{transform-origin:left;animation:sx .8s .1s cubic-bezier(.2,.7,.2,1) both}
+.scrim{animation:fade .15s both}.modal{animation:pop .2s cubic-bezier(.2,.7,.2,1) both}
+.toast{animation:slide .25s cubic-bezier(.2,.7,.2,1) both}
+.menu{animation:pop .15s both;transform-origin:top right}
+.btn,.nav a,.tab,.menu button,tbody tr{transition:background-color .12s,border-color .12s,color .12s,filter .12s}
+.btn:active{transform:translateY(1px)}
+.input,.select{transition:border-color .12s}
+.list>div{animation:fade .4s both}
+.skel-row{display:flex;gap:16px;padding:14px;border-bottom:1px solid var(--line2)}
+</style>
+<style>
+
+.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--surface)}
+.auth-art{position:relative;overflow:hidden;background:#14308F;color:#fff;padding:32px 48px 44px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;border:0}
+.auth-art::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 75%)}
+.auth-art>*{position:relative}
+.art-brand{font-weight:600;font-size:17px;letter-spacing:-.01em;cursor:pointer;width:max-content}
+.art-stage{flex:1;display:grid;place-items:center;min-height:300px}
+.mock{width:min(380px,100%);background:#fff;color:#0E1525;border-radius:12px;padding:16px;box-shadow:0 24px 60px rgba(4,12,48,.45);display:flex;flex-direction:column;gap:12px;position:relative}
+.mock-h{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
+.mock-h em{font-style:normal;font-weight:500;font-size:11px;color:#9A5906;background:#FCF0DA;padding:2px 8px;border-radius:99px}
+.mock-bars{display:flex;align-items:flex-end;gap:8px;height:48px}.mock-bars i{flex:1;background:#BCC7DE;border-radius:3px;transform-origin:bottom}.mock-bars i:nth-child(6){background:#1F4FE0}
+.mock-rows{display:flex;flex-direction:column;gap:8px}.mock-rows span{height:8px;border-radius:4px;background:#EDEFF3}.mock-rows span:nth-child(2){width:78%}.mock-rows span:nth-child(3){width:52%}
+.chip{position:absolute;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:99px;padding:6px 12px 6px 10px;font-size:12px;font-weight:500;backdrop-filter:blur(6px);white-space:nowrap}
+.chip .ic{width:14px;height:14px}
+.art-stage{position:relative}.c1{top:8%;left:2%}.c2{bottom:10%;right:0}.c3{bottom:2%;left:8%}
+.art-copy h2{font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:600;max-width:20ch;text-wrap:balance}
+.art-copy p{margin-top:8px;color:rgba(255,255,255,.78);max-width:42ch}
+.art-copy ul{margin:14px 0 0;padding-left:18px;color:rgba(255,255,255,.78)}.art-copy li{margin-bottom:6px}
+.auth-form{display:flex;align-items:center;justify-content:center;padding:40px max(16px,4vw);min-width:0;background:var(--surface)}
+.auth-l{width:100%;max-width:400px;padding:0;margin:0;gap:20px;display:flex;flex-direction:column}
+@keyframes drift{to{background-position:44px 44px}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pulsebar{from{transform:scaleY(.5)}to{transform:scaleY(1)}}
+@keyframes loopdraw{0%{stroke-dashoffset:1}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes loopfade{0%,10%{opacity:0}45%,85%{opacity:.1}100%{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+ .auth-art::before{animation:drift 14s linear infinite}
+ .mock-ln{stroke-dasharray:1;stroke-dashoffset:1;animation:loopdraw 5s ease-in-out infinite}
+ .mock-ar{animation:loopfade 5s ease-in-out infinite}
+ .mock-bars i{animation:pulsebar 2.4s ease-in-out infinite alternate}
+ .chip{animation:bob 5s ease-in-out infinite}.c2{animation-delay:-1.6s}.c3{animation-delay:-3.2s}
+ .mock{animation:bob 7s ease-in-out infinite}}
+@media (max-width:1020px) and (min-width:821px){.auth-art{padding:28px 32px}.chip{display:none}}
+@media (max-width:820px){
+ .auth{display:flex;flex-direction:column;min-height:100vh;background:#14308F}
+ .auth-art{flex:none;padding:calc(env(safe-area-inset-top,0px) + 24px) 24px 60px;margin-top:calc(-1*env(safe-area-inset-top,0px));gap:18px;justify-content:flex-start}
+ .art-stage{display:none}.art-copy ul{display:none}
+ .art-copy h2{font-size:24px}
+ .auth-form{flex:1;align-items:flex-start;background:var(--surface);border-radius:22px 22px 0 0;margin-top:-28px;padding:28px 20px calc(28px + env(safe-area-inset-bottom,0px));position:relative}
+ .auth-l{gap:18px}.auth-l .btn.lg{height:48px;width:100%;font-size:15px;border-radius:10px}.auth-l .input,.auth-l .select{height:48px;font-size:16px;border-radius:10px}
+}
+</style>
+<style>
+
+.auth-art>*{z-index:1}.auth-art::before{z-index:0}
+.auth-art>.art-cv{position:absolute;inset:0;z-index:0;pointer-events:none}
+.auth-art::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(460px circle at calc(50% + var(--mx,0)*42%) calc(50% + var(--my,0)*42%),rgba(120,165,255,.32),transparent 62%)}
+.tilt{width:min(380px,100%);transform:perspective(900px) rotateX(calc(var(--my,0)*-7deg)) rotateY(calc(var(--mx,0)*9deg));will-change:transform}
+.tilt .mock{width:100%}
+.auth-art .chip{translate:calc(var(--mx,0)*-18px) calc(var(--my,0)*-14px)}
+.mock-big{display:flex;align-items:baseline;gap:8px;margin-top:-4px}.mock-big b{font-size:30px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.mock-big small{color:#78819A;font-size:12px}
+.mock-dot{filter:drop-shadow(0 0 6px rgba(31,79,224,.55))}
+.nav{position:relative}.nav a{position:relative;z-index:1}.nav a[aria-current=page]{background:none}
+.nav-ind{position:absolute;left:0;right:0;top:0;height:0;border-radius:var(--r);background:var(--accent-soft);transition:top .38s cubic-bezier(.3,.85,.2,1),height .38s cubic-bezier(.3,.85,.2,1)}
+.btn{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.18;transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes bounce{0%{transform:translateY(5px) scale(.8)}60%{transform:translateY(-2px) scale(1.08)}100%{transform:none}}
+.bnav [aria-current=page] .ic{animation:bounce .45s cubic-bezier(.3,1.4,.5,1)}
+tbody tr{animation:up .35s cubic-bezier(.2,.7,.2,1) both}
+.chart circle{transition:r .15s}.chart circle:hover{r:6}
+.chart rect{transition:filter .15s,opacity .15s}.chart rect:hover{filter:brightness(1.18)}
+.panel{transition:border-color .2s,box-shadow .2s}
+.stat{transition:background-color .2s}.stat:hover{background:var(--bg)}
+.curtain{position:fixed;inset:0;z-index:100;background:#14308F;color:#fff;display:grid;place-items:center;font-weight:600;font-size:20px;letter-spacing:-.01em;clip-path:circle(0 at 50% 62%);transition:clip-path .55s cubic-bezier(.7,0,.3,1),opacity .45s ease;pointer-events:all}
+.curtain.on{clip-path:circle(150% at 50% 62%)}.curtain.off{opacity:0;pointer-events:none}
+.curtain span{opacity:0;transform:translateY(6px);transition:opacity .3s .25s,transform .3s .25s}.curtain.on span{opacity:1;transform:none}
+#view.static *{animation:none!important}#view.static .chart .ln{stroke-dashoffset:0!important}
+.auth-l>div:first-child,.auth-l>p,.auth-l>.small{text-align:center}
+.auth-l>.row{justify-content:center}.auth-l>.alert{text-align:left}
+.auth-form{position:relative}
+.langsw{position:absolute;top:16px;right:max(16px,3vw);display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface);z-index:2}
+.langsw button{border:0;background:none;padding:5px 10px;font-size:12px;font-weight:500;color:var(--ink2);cursor:pointer;min-height:28px}
+.langsw button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+.pub-top .langsw{position:static}
+</style>
+<div id="root"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+
+const IC={
+dash:'<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',
+db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+chart:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+set:'<path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/>',
+search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',check:'<path d="M20 6 9 17l-5-5"/>',
+l:'<path d="m15 18-6-6 6-6"/>',r:'<path d="m9 18 6-6-6-6"/>',cd:'<path d="m6 9 6 6 6-6"/>',
+shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+bld:'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+copy:'<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+globe:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'};
+const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
+const LOGO='';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>new Intl.NumberFormat('en-US').format(n);
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),3800)}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const pick=a=>a[Math.floor(rnd()*a.length)];
+
+const FIRST=['Aditya','Bunga','Citra','Dimas','Eka','Fajar','Gita','Hana','Indra','Joko','Kirana','Laras','Maya','Naufal','Olivia','Putra','Qori','Rizky','Salsa','Tegar','Umar','Vina','Wulan','Yoga','Zahra'];
+const LAST=['Pratama','Wijaya','Santoso','Lestari','Nugroho','Saputra','Kusuma','Hidayat','Rahma','Setiawan','Permata','Maharani','Firmansyah','Anggraini'];
+const state={
+ school:{name:'SMP Negeri 3 Contoh',npsn:'20512345',level:'SMP',city:'Bandung',province:'Jawa Barat',email:'admin@smpn3contoh.sch.id',phone:'022 555 0142',address:'Jl. Contoh Raya No. 12',year:'2026/2027',sem:'Odd semester',start:'2026-07-13',end:'2026-12-18'},
+ role:'viewer',user:{name:'Rina Kusumawati',email:'rina@smpn3contoh.sch.id'},authed:false,
+ students:[],teachers:[],staff:[],classes:[],facilities:[],users:[],log:[]
+};
+const CLASSES=[];['7','8','9'].forEach(g=>['A','B','C','D','E','F'].forEach(s=>CLASSES.push(g+s)));
+function seedData(){
+ seed=7;
+ state.classes=CLASSES.map((c,i)=>({id:'C'+String(i+1).padStart(3,'0'),name:c,grade:+c[0],homeroom:'',students:0,room:'R-'+(100+i)}));
+ for(let i=0;i<216;i++){const cl=CLASSES[i%CLASSES.length];const g=+cl[0];
+  state.students.push({id:'S'+String(2000+i),nis:'26'+String(1000+i),name:pick(FIRST)+' '+pick(LAST),gender:rnd()<.49?'M':'F',grade:g,class:cl,year:2026-(g-7)+(0),status:rnd()<.94?'Active':(rnd()<.5?'On leave':'Transferred')});}
+ const SUBJ=['Mathematics','Indonesian','English','Science','Social Studies','Civics','Arts','PE','ICT','Religion'];
+ for(let i=0;i<24;i++)state.teachers.push({id:'T'+String(100+i),nip:'19'+String(80000000+i*137),name:pick(FIRST)+' '+pick(LAST),gender:rnd()<.55?'F':'M',subject:SUBJ[i%SUBJ.length],status:rnd()<.7?'Civil servant':'Contract',since:2004+Math.floor(rnd()*20),state:'Active'});
+ const ROLES=['Administration','Librarian','Security','Janitorial','Lab technician','Treasurer'];
+ for(let i=0;i<12;i++)state.staff.push({id:'F'+String(10+i),name:pick(FIRST)+' '+pick(LAST),gender:rnd()<.5?'F':'M',role:ROLES[i%ROLES.length],status:rnd()<.5?'Permanent':'Contract',since:2008+Math.floor(rnd()*16)});
+ state.classes.forEach((c,i)=>{c.homeroom=state.teachers[i%state.teachers.length].name;c.students=state.students.filter(s=>s.class===c.name).length});
+ state.facilities=[['Classroom block A','Building',9,'Good'],['Classroom block B','Building',9,'Fair'],['Science laboratory','Room',2,'Good'],['Computer laboratory','Room',1,'Needs repair'],['Library','Room',1,'Good'],['School hall','Building',1,'Good'],['Sports field','Outdoor',1,'Fair'],['Mosque / prayer room','Room',1,'Good'],['Canteen','Building',1,'Fair'],['Restrooms','Room',8,'Needs repair']].map((f,i)=>({id:'FC'+(i+1),name:f[0],type:f[1],count:f[2],condition:f[3]}));
+ state.users=[{id:'U1',name:'Rina Kusumawati',email:'rina@smpn3contoh.sch.id',role:'owner',status:'Active',last:'Today'},{id:'U2',name:'Bambang Sutrisno',email:'bambang@smpn3contoh.sch.id',role:'admin',status:'Active',last:'Yesterday'},{id:'U3',name:'Dewi Anggraini',email:'dewi@smpn3contoh.sch.id',role:'data',status:'Active',last:'3 days ago'},{id:'U4',name:'Hendra Gunawan',email:'hendra@smpn3contoh.sch.id',role:'viewer',status:'Active',last:'Last week'},{id:'U5',name:'Sari Wulandari',email:'sari@smpn3contoh.sch.id',role:'data',status:'Invited',last:'Never'}];
+ state.log=[['Dewi Anggraini','Imported 38 student records','Student data','2h ago'],['Bambang Sutrisno','Updated academic year 2026/2027','Settings','Yesterday'],['Rina Kusumawati','Invited sari@smpn3contoh.sch.id as Data Manager','Users','2 days ago'],['Dewi Anggraini','Edited teacher T107','Teacher data','3 days ago'],['Hendra Gunawan','Viewed annual report 2025','Reports','Last week']];
+}
+const ROLE={owner:'School Owner',admin:'School Administrator',data:'Data Manager',viewer:'Viewer'};
+const PERM=[['View dashboard & analytics',1,1,1,1],['View institutional data',1,1,1,1],['Create & edit records',1,1,1,0],['Import & export data',1,1,1,0],['Delete records',1,1,0,0],['Generate reports',1,1,1,1],['Invite & manage users',1,1,0,0],['Change roles & permissions',1,0,0,0],['Institution settings & security',1,1,0,0]];
+const RI={owner:1,admin:2,data:3,viewer:4};
+const can=p=>{const r=PERM.find(x=>x[0].startsWith(p));return r?!!r[RI[state.role]]:false};
+const GROWTH=[['2021',171],['2022',184],['2023',196],['2024',203],['2025',211],['2026',216]];
+</script>
+<script>
+
+function lineChart(data,{w=640,h=220,unit=''}={}){
+ const P={l:36,r:16,t:14,b:26},iw=w-P.l-P.r,ih=h-P.t-P.b;
+ const vals=data.map(d=>d[1]),min=Math.floor(Math.min(...vals)/20)*20-20,max=Math.ceil(Math.max(...vals)/20)*20;
+ const x=i=>P.l+iw*i/(data.length-1),y=v=>P.t+ih-(v-min)/(max-min)*ih;
+ const ticks=[];for(let t=min;t<=max;t+=20)ticks.push(t);
+ const pts=data.map((d,i)=>[x(i),y(d[1])]);
+ const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ const area=path+` L${x(data.length-1)} ${P.t+ih} L${P.l} ${P.t+ih}Z`;
+ return `<svg class="chart" viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Line chart of ${esc(unit)} by year">
+ ${ticks.map(t=>`<line class="grid" x1="${P.l}" x2="${w-P.r}" y1="${y(t)}" y2="${y(t)}"/><text x="${P.l-8}" y="${y(t)+4}" text-anchor="end">${Math.round(t)}</text>`).join('')}
+ <path class="ar" d="${area}" fill="var(--accent)" opacity=".08"/><path class="ln" pathLength="1" d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>
+ ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pts.length-1?4.5:3}" fill="${i===pts.length-1?'var(--accent)':'var(--surface)'}" stroke="var(--accent)" stroke-width="2"><title>${data[i][0]}: ${data[i][1]}</title></circle>
+ <text x="${p[0]}" y="${h-8}" text-anchor="middle">${data[i][0]}</text>`).join('')}
+ <text x="${pts[pts.length-1][0]}" y="${pts[pts.length-1][1]-10}" text-anchor="end" style="fill:var(--ink);font-weight:600">${data[data.length-1][1]}</text></svg>`;
+}
+function hbars(rows,{max,color='var(--accent)'}={}){
+ max=max||Math.max(...rows.map(r=>r[1]));
+ return `<div style="display:flex;flex-direction:column;gap:10px">${rows.map(r=>`<div style="display:grid;grid-template-columns:84px 1fr 44px;gap:10px;align-items:center"><span class="muted small">${esc(r[0])}</span><div class="bar" style="height:10px"><i style="width:${r[1]/max*100}%;background:${r[2]||color}"></i></div><span class="num" style="text-align:right;font-weight:500">${r[1]}</span></div>`).join('')}</div>`;
+}
+function vbars(rows,{w=1000,h=200}={}){
+ const P={l:30,r:8,t:10,b:24},iw=w-P.l-P.r,ih=h-P.t-P.b,max=Math.max(4,Math.ceil(Math.max(...rows.map(r=>r[1]))/4)*4),bw=iw/rows.length;
+ const y=v=>P.t+ih-v/max*ih;
+ return `<svg class="chart" viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Bar chart of students per class">
+ ${[0,.5,1].map(f=>`<line class="grid" x1="${P.l}" x2="${w-P.r}" y1="${y(max*f)}" y2="${y(max*f)}"/><text x="${P.l-6}" y="${y(max*f)+4}" text-anchor="end">${Math.round(max*f)}</text>`).join('')}
+ ${rows.map((r,i)=>`<rect x="${P.l+i*bw+bw*.18}" y="${y(r[1])}" width="${bw*.64}" height="${P.t+ih-y(r[1])}" rx="2" fill="${r[2]||'var(--accent)'}"><title>${r[0]}: ${r[1]}</title></rect><text x="${P.l+i*bw+bw/2}" y="${h-8}" text-anchor="middle">${r[0]}</text>`).join('')}</svg>`;
+}
+const sampleBadge=()=>`<span class="sample" title="The figures in this preview are sample data">${ic('info')}Sample data</span>`;
+
+const V={};
+V.landing=()=>`
+<div class="pub-top"><div class="brand">${LOGO}EduCore</div><nav>${langSw()}<button class="btn ghost hide-m" data-go="#login">Sign in</button><button class="btn primary" data-go="#register">Register institution</button></nav></div>
+<section class="hero"><div>
+ <span class="pill info plain">Education Data &amp; Intelligence Platform</span>
+ <h1 style="margin-top:14px">One verified source of truth for your school's data</h1>
+ <p class="lead">EduCore gives principals and administrators a single workspace to maintain student, teacher and facility records, track enrolment trends and produce annual reports.</p>
+ <div class="row" style="margin-top:22px"><button class="btn primary lg" data-go="#register">Register your institution</button><button class="btn lg" data-go="#login">Sign in</button></div>
+ <p class="small faint" style="margin-top:14px">Each school gets an isolated workspace. Personal records are visible only to signed-in staff with the right role.</p>
+</div>
+<div class="panel" aria-label="Product preview"><div class="panel-h"><h3>Enrolment, 2021 to 2026</h3>${sampleBadge()}</div><div class="panel-b">${lineChart(GROWTH,{unit:'students'})}</div>
+ <div class="stats" style="border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;grid-template-columns:repeat(3,1fr)"><div class="stat"><div class="k">Students</div><div class="v">216</div></div><div class="stat"><div class="k">Teachers</div><div class="v">24</div></div><div class="stat"><div class="k">Classes</div><div class="v">18</div></div></div></div></section>
+<section class="section"><h2 style="margin-bottom:14px">Built for the people who keep the school's records</h2><div class="feat">
+ <div>${ic('db')}<h3>Institutional data</h3><p>Students, teachers, staff, classes and facilities in one structured register with validation, import and export.</p></div>
+ <div>${ic('chart')}<h3>Analytics</h3><p>Population growth, class distribution and student-to-teacher ratio, read from the records you maintain.</p></div>
+ <div>${ic('file')}<h3>Annual reports</h3><p>Generate institutional, student and teacher statistics reports from current data.</p></div>
+ <div>${ic('users')}<h3>Roles and permissions</h3><p>School Owner, Administrator, Data Manager and Viewer, each limited to what their job requires.</p></div>
+ <div>${ic('shield')}<h3>Verified institutions</h3><p>A school is activated only after its identity and registration number are checked.</p></div>
+ <div>${ic('lock')}<h3>Isolated workspaces</h3><p>Data is scoped to one school. There are no public pages that expose student or teacher records.</p></div></div></section>
+<footer class="section small faint" style="border-top:1px solid var(--line)">EduCore. Student and teacher data is visible only to signed-in members of each school.</footer>`;
+
+const ART={join:['Join your school','Accept the invitation to start working with your team.'],login:['Your school\'s data, in one place','Sign in to continue to your workspace.'],register:['Register your institution','Create a verified workspace for your school.'],forgot:['Reset your password','We will send reset instructions to your email.'],verify:['Verification in progress','We confirm every institution before opening a workspace.'],setup:['Set up your school','Three short steps before your dashboard opens.']};
+function artHTML(){const r=(location.hash||'#login').slice(1).split('/')[0],a=ART[r]||ART.login;
+ const bars=[46,62,38,74,58,86,68].map((h,i)=>`<i style="height:${h}%;animation-delay:${i*.18}s"></i>`).join('');
+ return `<aside class="auth-art"><canvas class="art-cv" aria-hidden="true"></canvas><div class="art-brand" data-go="#landing" role="link" tabindex="0">EduCore</div>
+ <div class="art-stage" aria-hidden="true"><div class="tilt"><div class="mock"><div class="mock-h"><span>Enrolment</span><em>Sample data</em></div><div class="mock-big"><b class="mock-n">216</b><small>students</small></div>
+  <svg viewBox="0 0 320 110" width="100%" class="mock-svg"><path d="M0 100H320" stroke="#E3E7F0"/><path d="M0 62H320" stroke="#EEF1F6"/><path d="M0 24H320" stroke="#EEF1F6"/><path class="mock-ar" d="M0 88C40 84 60 72 90 64S150 52 180 42S250 30 320 14V110H0Z" fill="#1F4FE0" opacity=".1"/><path class="mock-ln" pathLength="1" d="M0 88C40 84 60 72 90 64S150 52 180 42S250 30 320 14" fill="none" stroke="#1F4FE0" stroke-width="2.5" stroke-linecap="round"/>${matchMedia('(prefers-reduced-motion:reduce)').matches?'':'<circle r="5" fill="#1F4FE0" stroke="#fff" stroke-width="2" class="mock-dot"><animateMotion dur="5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.45;1" path="M0 88C40 84 60 72 90 64S150 52 180 42S250 30 320 14"/></circle>'}</svg>
+  <div class="mock-bars">${bars}</div><div class="mock-rows"><span></span><span></span><span></span></div></div></div>
+  <div class="chip c1">${ic('lock')}Isolated workspace</div><div class="chip c2">${ic('file')}Annual report</div><div class="chip c3">${ic('users')}4 roles</div></div>
+ <div class="art-copy"><h2>${a[0]}</h2><p>${a[1]}</p>${r==='register'?'<ul><li>We check your registration number and contact details.</li><li>After verification your workspace is created.</li><li>You finish a short setup, then invite your team.</li></ul>':''}</div></aside>`}
+const langSw=()=>`<div class="langsw" role="group" aria-label="Language">${['en','id'].map(l=>`<button type="button" data-lang="${l}" aria-pressed="${LANG===l}">${l.toUpperCase()}</button>`).join('')}</div>`;
+const authWrap=(inner)=>`<div class="auth">${artHTML()}<div class="auth-form">${langSw()}<div class="auth-l">${inner}<p class="small faint">Student and teacher data is visible only to signed-in members of your school.</p></div></div></div>`;
+const fld=(id,label,type='text',extra='',hint='',err='')=>`<div class="field" data-f="${id}"><label for="${id}">${label}</label><input class="input" id="${id}" type="${type}" ${extra}>${hint?`<span class="hint">${hint}</span>`:''}<span class="errmsg">${err}</span></div>`;
+V.login=()=>authWrap(`<div><h1>Sign in to your school workspace</h1><p class="muted" style="margin-top:4px">Use the email address your school administrator registered.</p></div>
+<form id="f-login" class="modal-b" style="padding:0" novalidate>${fld('email','Work email','email','autocomplete="username" placeholder="name@school.sch.id"','','Enter a valid email address.')}
+${fld('pw','Password','password','autocomplete="current-password"','','Password must be at least 8 characters.')}
+<div class="row" style="justify-content:space-between"><label class="check"><input type="checkbox" id="rem"> Keep me signed in</label><a href="#forgot">Forgot password?</a></div>
+<button class="btn primary lg" type="submit">Sign in</button></form>
+<p class="muted">New school? <a href="#register">Register your institution</a></p>`);
+V.forgot=()=>authWrap(`<div><h1>Reset your password</h1><p class="muted" style="margin-top:4px">Enter your email and we will send reset instructions.</p></div>
+<form id="f-forgot" class="modal-b" style="padding:0" novalidate>${fld('email','Work email','email','','','Enter a valid email address.')}<button class="btn primary lg" type="submit">Send reset link</button></form>
+<div id="sent" class="alert" hidden>${ic('mail')}<span>If an account exists for that address, a reset link has been sent.</span></div><a href="#login">Back to sign in</a>`,false);
+V.register=()=>authWrap(`<div><h1>Register your institution</h1><p class="muted" style="margin-top:4px">Create a workspace for your school. You will be its School Owner.</p></div>
+<form id="f-reg" class="modal-b" style="padding:0" novalidate>
+${fld('sname','School name','text','','','Enter the official school name.')}
+<div class="grid2">${fld('npsn','NPSN (school number)','text','inputmode="numeric" maxlength="8" placeholder="8 digits"','','NPSN must be exactly 8 digits.')}
+<div class="field"><label for="level">Education level</label><select class="select" id="level"><option>SD</option><option selected>SMP</option><option>SMA</option><option>SMK</option></select></div></div>
+${fld('oname','Your full name','text','autocomplete="name"','','Enter your name.')}
+${fld('email','Work email','email','autocomplete="email"','Use your school or official institutional address.','Enter a valid email address.')}
+${fld('pw','Password','password','autocomplete="new-password"','At least 8 characters, with a letter and a number.','Use at least 8 characters with a letter and a number.')}
+<label class="check"><input type="checkbox" id="agree"> <span>I am authorised to register this school and agree to protect student and teacher personal data.</span></label><span class="errmsg" id="agree-e" style="display:none;color:var(--bad)">Confirm authorisation to continue.</span>
+<button class="btn primary lg" type="submit">Submit for verification</button></form>
+<p class="muted">Already registered? <a href="#login">Sign in</a></p>`);
+V.verify=()=>{const st=state.verifyStep||1;const S=[['Application submitted','We received your school details.'],['Registration number and contact check','Reviewing NPSN and email domain. Usually 1 to 2 working days.'],['Workspace activated','You can complete school setup.']];
+return authWrap(`<div><h1>Verifying ${esc(state.school.name)}</h1><p class="muted" style="margin-top:4px">We confirm every institution before opening a workspace, so student data is only held for real schools.</p></div>
+<div class="tl">${S.map((s,i)=>`<div><span class="dot ${i<st-1?'done':i===st-1?'cur':''}">${i<st-1?ic('check'):''}</span><div><b>${s[0]}</b><div class="small muted">${s[1]}</div></div></div>`).join('')}</div>
+<div class="alert warn">${ic('info')}<span>Prototype only. Real verification needs a backend review process. Use the button to simulate approval.</span></div>
+<div class="row"><button class="btn primary" id="approve">${st<3?'Simulate approval':'Continue to setup'}</button><a href="#login">Sign out</a></div>`)};
+</script>
+<script>
+
+V.setup=()=>{const s=state.setupStep||1,sc=state.school;
+const body=s===1?`<div><h1>Confirm institution profile</h1><p class="muted" style="margin-top:4px">Step 1 of 3. You can change this later in Settings.</p></div>
+<form id="f-setup" class="modal-b" style="padding:0" novalidate>${fld('sname','School name','text',`value="${esc(sc.name)}"`,'','Enter the school name.')}
+<div class="grid2">${fld('city','City / regency','text',`value="${esc(sc.city)}"`,'','Required.')}${fld('province','Province','text',`value="${esc(sc.province)}"`,'','Required.')}</div>
+${fld('phone','Office phone','tel',`value="${esc(sc.phone)}"`)}<button class="btn primary lg" type="submit">Continue</button></form>`
+:s===2?`<div><h1>Set the active academic year</h1><p class="muted" style="margin-top:4px">Step 2 of 3. Reports and growth statistics group records by academic year.</p></div>
+<form id="f-setup" class="modal-b" style="padding:0" novalidate><div class="grid2">${fld('year','Academic year','text',`value="${esc(sc.year)}" placeholder="2026/2027"`,'Format 2026/2027','Use the format 2026/2027 with consecutive years.')}
+<div class="field"><label for="sem">Current term</label><select class="select" id="sem"><option value="Odd semester" ${sc.sem==='Odd semester'?'selected':''}>Odd semester</option><option value="Even semester" ${sc.sem==='Even semester'?'selected':''}>Even semester</option></select></div></div>
+<div class="grid2">${fld('start','Year start','date',`value="${sc.start}"`,'','Required.')}${fld('end','Year end','date',`value="${sc.end}"`,'','Must be after the start date.')}</div>
+<div class="row"><button class="btn" type="button" id="back">Back</button><button class="btn primary lg" type="submit">Continue</button></div></form>`
+:`<div><h1>Invite your team</h1><p class="muted" style="margin-top:4px">Step 3 of 3. Optional. EduCore does not send email yet, so you get a link to share.</p></div>
+<form id="f-setup" class="modal-b" style="padding:0" novalidate>${fld('email','Colleague email','email','placeholder="name@school.sch.id"','','Enter a valid email address.')}
+<div class="field"><label for="role">Role</label><select class="select" id="role"><option value="admin">School Administrator</option><option value="data" selected>Data Manager</option><option value="viewer">Viewer</option></select></div>
+<div class="row"><button class="btn" type="button" id="back">Back</button><button class="btn" type="submit" id="inv">Add invitation</button><button class="btn primary" type="button" id="finish">Go to dashboard</button></div></form>`;
+return authWrap(`<div class="steps" aria-label="Step ${s} of 3">${[1,2,3].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>${body}`,false)};
+
+const NAV=[['dashboard','Dashboard','dash'],['data','Institutional data','db'],['analytics','Analytics','chart'],['reports','Reports','file'],['users','Users','users','Administration'],['settings','Settings','set']];
+const roleNav=()=>NAV.filter(n=>n[0]==='users'?can('Invite'):true);
+function shell(route,inner){
+ const items=roleNav(),ini=state.user.name.split(' ').map(w=>w[0]).slice(0,2).join('');
+ const mob=items.filter(n=>['dashboard','data','analytics','reports'].includes(n[0]));
+ return `<div class="app"><aside class="side"><div class="brand">${LOGO}EduCore</div>
+ <div class="ws"><span class="small faint">Workspace</span><b>${esc(state.school.name)}</b></div>
+ <nav class="nav" aria-label="Main"><span class="nav-ind"></span>${items.map(n=>`${n[3]?`<div class="nav-l">${n[3]}</div>`:''}<a href="#${n[0]}" ${n[0]===route?'aria-current="page"':''}>${ic(n[2])}${n[1]}</a>`).join('')}</nav>
+ <div class="side-foot"><div class="small faint" style="padding:0 10px">Academic year ${esc(state.school.year)}</div></div></aside>
+ <div class="main"><header class="top"><span class="crumb hide-m">${esc(state.school.name)} / <b>${esc(NAV.find(n=>n[0]===route)?.[1]||'')}</b></span><span class="brand mob-only">${LOGO}EduCore</span><span class="sp"></span>
+ <div style="position:relative"><button class="btn ghost" id="umenu" aria-haspopup="true" aria-expanded="false" style="padding:0 6px"><span class="avatar">${ini}</span><span class="hide-m">${ROLE[state.role]}</span>${ic('cd')}</button><div class="menu" id="umenu-p" hidden>
+  <div style="padding:8px 10px"><b>${esc(state.user.name)}</b><div class="small muted">${esc(state.user.email)}</div></div><hr>
+
+  <button translate="no" data-lang="${LANG==='en'?'id':'en'}">${ic('globe')}${LANG==='en'?'Bahasa Indonesia':'English'}</button><button data-theme-t>${ic('sun')}Toggle theme</button><button data-go="#login" data-out>${ic('logout')}Sign out</button></div></div></header>
+ <main class="page" id="view">${inner}</main></div>
+ <nav class="bnav" aria-label="Main">${mob.map(n=>`<a href="#${n[0]}" ${n[0]===route?'aria-current="page"':''}>${ic(n[2])}${n[1].split(' ')[0]}</a>`).join('')}<button id="more">${ic('more')}More</button></nav></div>`;
+}
+const head=(t,sub,actions='')=>`<div class="page-h"><div><h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="row">${actions}</div></div>`;
+
+V.dashboard=()=>{
+ const S=state.students.filter(s=>s.status==='Active').length,T=state.teachers.length,F=state.staff.length,C=state.classes.length;
+ const delta=GROWTH[5][1]-GROWTH[4][1];
+ const comp=[['Students',state.students.length,state.students.length,'Complete'],['Teachers',T,T,'Complete'],['Staff',F,F,'Complete'],['Classes',C,C,'Complete'],['Facilities',state.facilities.length,12,'Incomplete'],['Attendance feed',0,1,'Not connected']];
+ return head('Dashboard',`Institutional overview for academic year ${esc(state.school.year)}`,`<button class="btn" data-go="#reports">${ic('file')}Reports</button>${can('Create')?`<button class="btn primary" data-go="#data">${ic('plus')}Add records</button>`:''}`)+
+ `<div class="stats"><div class="stat"><div class="k">Active students</div><div class="v num" data-count="${S}">${fmt(S)}</div><div class="d">${state.students.length} enrolled, <span class="up">+${delta}</span> vs 2025</div></div>
+ <div class="stat"><div class="k">Teachers</div><div class="v num" data-count="${T}">${T}</div><div class="d">Ratio 1 : ${(S/T).toFixed(1)}</div></div>
+ <div class="stat"><div class="k">Staff</div><div class="v num" data-count="${F}">${F}</div><div class="d">${state.staff.filter(s=>s.status==='Contract').length} on contract</div></div>
+ <div class="stat"><div class="k">Classes</div><div class="v num" data-count="${C}">${C}</div><div class="d">Avg ${(S/C).toFixed(1)} per class</div></div>
+ <div class="stat"><div class="k">Academic year</div><div class="v">${esc(state.school.year)}</div><div class="d">${esc(state.school.sem)}</div></div></div>
+ <div class="cols"><section class="panel"><div class="panel-h"><div><h2>Student population growth</h2><div class="small muted">Enrolled students at the start of each year</div></div><a href="#analytics" class="small">Open analytics</a></div><div class="panel-b">${lineChart(GROWTH,{unit:'students'})}</div></section>
+ <section class="panel"><div class="panel-h"><h2>Data status</h2></div><div class="list">${comp.map(c=>`<div><div style="min-width:0;flex:1"><div>${c[0]}</div><div class="bar" style="margin-top:6px"><i style="width:${c[2]?c[1]/c[2]*100:0}%"></i></div></div><span class="pill ${c[3]==='Complete'?'good':c[3]==='Incomplete'?'warn':''}">${c[3]}</span></div>`).join('')}</div></section></div>
+ <div class="cols"><section class="panel"><div class="panel-h"><h2>Attendance summary</h2><span class="pill plain">Not connected</span></div><div class="empty"><h3>No attendance source linked</h3><p>Connect an attendance data source in Settings to see daily and monthly summaries here.</p>${can('Institution')?`<button class="btn" style="margin-top:12px" data-go="#settings">${ic('set')}Open settings</button>`:''}</div></section>
+ <section class="panel"><div class="panel-h"><h2>Recent activity</h2>${can('Invite')?'<a href="#users" class="small">View log</a>':''}</div><div class="list">${state.log.slice(0,4).map(l=>`<div><div style="min-width:0"><div>${esc(l[1])}</div><div class="small faint">${esc(l[0])}</div></div><span class="small faint" style="white-space:nowrap">${l[3]}</span></div>`).join('')}</div></section></div>`;
+};
+</script>
+<script>
+
+const G=['M','F'],gl=v=>v==='M'?'Male':v==='F'?'Female':v;
+const CFG={
+ students:{label:'Students',noun:'student',list:()=>state.students,pre:'S',cols:[['nis','NIS'],['name','Name'],['gender','Gender'],['class','Class'],['entryYear','Entry'],['status','Status']],filter:['status','Status',['Active','On leave','Transferred']],
+  fields:[{k:'nis',l:'NIS',req:1,re:/^\d{6,10}$/,m:'NIS must be 6 to 10 digits.'},{k:'name',l:'Full name',req:1,re:/^.{3,80}$/,m:'Enter a name of 3 to 80 characters.'},{k:'gender',l:'Gender',sel:G},{k:'class',l:'Class',sel:()=>state.classes.map(c=>c.name),m:'Create a class first in the Classes tab.'},{k:'status',l:'Status',sel:['Active','On leave','Transferred']},{k:'entryYear',num:1,l:'Entry year',req:1,re:/^20\d\d$/,m:'Enter a four digit year, for example 2026.'}]},
+ teachers:{label:'Teachers',noun:'teacher',list:()=>state.teachers,pre:'T',cols:[['nip','NIP'],['name','Name'],['subject','Subject'],['status','Employment'],['since','Since']],filter:['subject','Subject',['Mathematics','Indonesian','English','Science','Social Studies','Civics','Arts','PE','ICT','Religion']],
+  fields:[{k:'nip',l:'NIP',req:1,re:/^\d{8,18}$/,m:'NIP must be 8 to 18 digits.'},{k:'name',l:'Full name',req:1,re:/^.{3,80}$/,m:'Enter a name of 3 to 80 characters.'},{k:'gender',l:'Gender',sel:G},{k:'subject',l:'Subject',sel:['Mathematics','Indonesian','English','Science','Social Studies','Civics','Arts','PE','ICT','Religion']},{k:'status',l:'Employment',sel:['Civil servant','Contract']},{k:'since',num:1,l:'Teaching since (year)',req:1,re:/^(19[89]\d|20[0-2]\d)$/,m:'Enter a year between 1980 and 2029.'}]},
+ staff:{label:'Staff',noun:'staff member',list:()=>state.staff,pre:'F',cols:[['name','Name'],['role','Role'],['status','Status'],['since','Since']],filter:['role','Role',['Administration','Librarian','Security','Janitorial','Lab technician','Treasurer']],
+  fields:[{k:'name',l:'Full name',req:1,re:/^.{3,80}$/,m:'Enter a name of 3 to 80 characters.'},{k:'gender',l:'Gender',sel:G},{k:'role',l:'Role',sel:['Administration','Librarian','Security','Janitorial','Lab technician','Treasurer']},{k:'status',l:'Status',sel:['Permanent','Contract']},{k:'since',num:1,l:'Working since (year)',req:1,re:/^(19[89]\d|20[0-2]\d)$/,m:'Enter a year between 1980 and 2029.'}]},
+ classes:{label:'Classes',noun:'class',list:()=>state.classes,pre:'C',cols:[['name','Class'],['grade','Grade'],['homeroom','Homeroom teacher'],['students','Students'],['room','Room']],filter:['grade','Grade',['7','8','9']],
+  fields:[{k:'name',l:'Class name',req:1,re:/^[789][A-Z]$/,m:'Use grade and letter, for example 7A.'},{k:'homeroom',l:'Homeroom teacher',sel:()=>state.teachers.map(t=>t.name)},{k:'room',l:'Room',req:1,re:/^[A-Za-z0-9\- ]{2,12}$/,m:'Enter a room code, for example R-101.'}]},
+ facilities:{label:'Facilities',noun:'facility',list:()=>state.facilities,pre:'FC',cols:[['name','Name'],['type','Type'],['count','Units'],['condition','Condition']],filter:['condition','Condition',['Good','Fair','Needs repair']],
+  fields:[{k:'name',l:'Facility name',req:1,re:/^.{3,60}$/,m:'Enter a name of 3 to 60 characters.'},{k:'type',l:'Type',sel:['Building','Room','Outdoor','Equipment']},{k:'count',l:'Units',req:1,re:/^[1-9]\d{0,3}$/,m:'Enter a whole number from 1 to 9999.'},{k:'condition',l:'Condition',sel:['Good','Fair','Needs repair']}]}
+};
+const D={tab:'students',q:'',f:'',sort:{k:'',dir:1},page:1,size:10};
+const opts=o=>typeof o==='function'?o():o;
+function rows(){const c=CFG[D.tab];let r=c.list().filter(x=>(!D.f||String(x[c.filter[0]])===D.f)&&(!D.q||Object.values(x).join(' ').toLowerCase().includes(D.q.toLowerCase())));
+ if(D.sort.k)r=[...r].sort((a,b)=>(a[D.sort.k]>b[D.sort.k]?1:a[D.sort.k]<b[D.sort.k]?-1:0)*D.sort.dir);return r}
+const cell=(k,v)=>k==='status'||k==='condition'?`<span class="pill ${['Active','Good','Permanent','Civil servant'].includes(v)?'good':['On leave','Fair','Contract'].includes(v)?'warn':'bad'}">${esc(v)}</span>`:k==='id'||k==='nis'||k==='nip'?`<span class="mono">${esc(v)}</span>`:k==='gender'?gl(v):esc(v);
+function dtable(){
+ const c=CFG[D.tab],all=rows(),pages=Math.max(1,Math.ceil(all.length/D.size));D.page=Math.min(D.page,pages);
+ const sl=all.slice((D.page-1)*D.size,D.page*D.size),edit=can('Create'),del=can('Delete');
+ if(!all.length)return `<div class="empty"><h3>No ${c.label.toLowerCase()} match</h3><p>Try a different search or clear the filter.</p><button class="btn" style="margin-top:12px" id="clear">Clear filters</button></div>`;
+ return `<div class="tbl-wrap"><table class="rtable"><thead><tr>${c.cols.map(([k,l])=>`<th class="sort ${['students','count','since'].includes(k)?'r':''}" data-sort="${k}" aria-sort="${D.sort.k===k?(D.sort.dir>0?'ascending':'descending'):'none'}">${l}${D.sort.k===k?(D.sort.dir>0?' ↑':' ↓'):''}</th>`).join('')}<th></th></tr></thead>
+ <tbody>${sl.map((x,i)=>`<tr style="animation-delay:${Math.min(i,12)*22}ms">${c.cols.map(([k,l])=>`<td data-l="${l}" class="${['students','count','since'].includes(k)?'r num':''}">${cell(k,x[k])}</td>`).join('')}<td data-l="" class="r">${edit?`<button class="btn ghost sm icon-btn" data-edit="${x.id}" aria-label="Edit ${esc(x.name||x.id)}">${ic('edit')}</button>`:''}${del?`<button class="btn ghost sm icon-btn danger" data-del="${x.id}" aria-label="Delete ${esc(x.name||x.id)}">${ic('trash')}</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+ <div class="tbl-foot"><span class="small muted num">${(D.page-1)*D.size+1} to ${Math.min(D.page*D.size,all.length)} of ${fmt(all.length)}</span><div class="row" style="gap:6px"><button class="btn sm" id="prev" ${D.page<=1?'disabled':''} aria-label="Previous page">${ic('l')}</button><span class="small num">Page ${D.page} of ${pages}</span><button class="btn sm" id="next" ${D.page>=pages?'disabled':''} aria-label="Next page">${ic('r')}</button></div></div>`;
+}
+V.data=()=>{
+ const c=CFG[D.tab];
+ return head('Institutional data','Maintain the records behind every statistic and report.',`${can('Import')?`<button class="btn" id="imp">${ic('up')}Import</button><button class="btn" id="exp">${ic('down')}Export</button>`:''}${can('Create')&&D.tab!=='profile'?`<button class="btn primary" id="add">${ic('plus')}Add ${c?c.noun:''}</button>`:''}`)+
+ `<div class="panel"><div class="tabs" role="tablist" style="padding:0 8px">${[...Object.entries(CFG).map(([k,v])=>[k,v.label+' <span class="faint num">'+v.list().length+'</span>']),['profile','Institution profile']].map(([k,l])=>`<button class="tab" role="tab" aria-selected="${D.tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
+ ${D.tab==='profile'?profileTab():`<div class="panel-h"><div class="toolbar" style="flex:1"><div class="search"><label class="sr" for="q">Search</label>${ic('search')}<input class="input" id="q" type="search" placeholder="Search ${c.label.toLowerCase()}" value="${esc(D.q)}"></div>
+ <label class="sr" for="flt">${c.filter[1]}</label><select class="select" id="flt" style="width:auto"><option value="">Any ${c.filter[1].toLowerCase()}</option>${c.filter[2].map(o=>`<option value="${esc(o)}" ${D.f===o?'selected':''}>${o}</option>`).join('')}</select></div></div><div id="dt">${dtable()}</div>`}</div>`;
+};
+function profileTab(){const s=state.school;return `<div class="panel-b"><dl class="kv"><dt>School name</dt><dd>${esc(s.name)}</dd><dt>NPSN</dt><dd class="mono">${esc(s.npsn)}</dd><dt>Level</dt><dd>${esc(s.level)}</dd><dt>Address</dt><dd>${esc(s.address)}, ${esc(s.city)}, ${esc(s.province)}</dd><dt>Contact</dt><dd>${esc(s.email)} · ${esc(s.phone)}</dd><dt>Academic year</dt><dd>${esc(s.year)}, ${esc(s.sem)}</dd></dl>${can('Institution')?`<button class="btn" style="margin-top:14px" data-go="#settings">${ic('edit')}Edit in Settings</button>`:'<p class="small faint" style="margin-top:14px">Only owners and administrators can edit the institution profile.</p>'}</div>`}
+
+function modal(title,body,foot){const m=document.createElement('div');m.className='scrim';m.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="modal-h"><h2>${esc(title)}</h2><button class="btn ghost sm icon-btn" data-x aria-label="Close">${ic('x')}</button></div><div class="modal-b">${body}</div>${foot?`<div class="modal-f">${foot}</div>`:''}</div>`;
+ const close=()=>{m.remove();document.removeEventListener('keydown',kd)};const kd=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',kd);
+ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]'))close()});document.body.append(m);
+ const f=$('input,select,button.btn',m.querySelector('.modal-b'));f&&f.focus();return{m,close}}
+function recordForm(rec){
+ const c=CFG[D.tab];const {m,close}=modal((rec?'Edit ':'Add ')+c.noun,`<form id="rf" novalidate style="display:flex;flex-direction:column;gap:14px">${c.fields.map(f=>`<div class="field" data-f="${f.k}"><label for="r-${f.k}">${f.l}</label>${f.sel?`<select class="select" id="r-${f.k}">${opts(f.sel).map(o=>`<option value="${esc(o)}" ${rec&&String(rec[f.k])===String(o)?'selected':''}>${f.k==='gender'?gl(o):esc(o)}</option>`).join('')}</select>`:`<input class="input" id="r-${f.k}" value="${rec?esc(rec[f.k]):''}">`}<span class="errmsg">${f.m||''}</span></div>`).join('')}</form>`,`<button class="btn" data-x>Cancel</button><button class="btn primary" id="rs">${rec?'Save changes':'Add '+c.noun}</button>`);
+ $('#rs',m).onclick=()=>{let ok=true;const vals={};c.fields.forEach(f=>{const el=$('#r-'+f.k,m),v=el.value.trim(),bad=(f.req&&!v)||(f.re&&!f.re.test(v))||(f.sel&&!v&&f.k!=='homeroom');$('[data-f='+f.k+']',m).classList.toggle('err',!!bad);if(bad)ok=false;vals[f.k]=v});
+  if(!ok){toast('Fix the highlighted fields.');return}
+  if(D.tab==='classes'&&!rec&&state.classes.some(x=>x.name===vals.name)){$('[data-f=name]',m).classList.add('err');$('[data-f=name] .errmsg',m).textContent='This class already exists.';return}
+  saveRecord(rec,vals,close,$('#rs',m))};
+}
+</script>
+<script>
+
+const csvEsc=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':String(v);
+function toCSV(cols,rs){return [cols.map(c=>csvEsc(c[1])).join(','),...rs.map(r=>cols.map(c=>csvEsc(r[c[0]]??'')).join(','))].join('\n')}
+function parseCSV(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+ if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+ else if(ch==='"')q=true;else if(ch===','){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()))out.push(row);row=[]}else f+=ch}
+ row.push(f);if(row.some(x=>x.trim()))out.push(row);return out}
+function copyText(t,msg){const done=()=>toast(msg);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));else fallbackCopy(t,done)}
+function fallbackCopy(t,done){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('Copy was blocked. Select the text and copy it manually.')}a.remove()}
+function exportModal(){
+ const c=CFG[D.tab];const {m}=modal('Export '+c.label.toLowerCase(),`<div class="field"><label for="xf">Format</label><select class="select" id="xf"><option value="csv">CSV (copy to clipboard)</option><option disabled>Excel .xlsx (needs server)</option><option disabled>PDF (needs server)</option></select><span class="hint">File downloads are not available yet. CSV is copied so you can paste it into a spreadsheet.</span></div>
+ <div class="field"><label for="xs">Rows</label><select class="select" id="xs"><option value="f">Current search and filter (${rows().length})</option><option value="a">All ${c.label.toLowerCase()} (${c.list().length})</option></select></div>`,`<button class="btn" data-x>Close</button><button class="btn primary" id="xc">${ic('copy')}Copy CSV</button>`);
+ $('#xc',m).onclick=()=>{const rs=$('#xs',m).value==='a'?c.list():rows();copyText(toCSV(c.cols,rs),rs.length+' rows copied as CSV.');addLog('Exported '+rs.length+' '+c.label.toLowerCase(),c.label)}}
+function importModal(){
+ const c=CFG[D.tab],hdr=c.fields.map(f=>f.k).join(',');
+ const {m,close}=modal('Import '+c.label.toLowerCase(),`<div class="alert">${ic('info')}<span>Upload a CSV with this header row. Every row is validated, and rows with errors are skipped. Valid rows are saved to your school's database.</span></div>
+ <div class="field"><span class="lbl">Required columns</span><div class="row" style="gap:8px"><code class="mono" style="flex:1;min-width:0;overflow-wrap:anywhere">${hdr}</code><button class="btn sm" id="ch">${ic('copy')}Copy</button></div></div>
+ <div class="field"><label for="fi">CSV file</label><input class="input" id="fi" type="file" accept=".csv,text/csv" style="padding:5px 8px;height:auto"></div><div id="ires"></div>`,`<button class="btn" data-x>Close</button>`);
+ $('#ch',m).onclick=()=>copyText(hdr,'Header copied.');
+ $('#fi',m).onchange=e=>{const file=e.target.files[0];if(!file)return;
+  if(file.size>2e6){$('#ires',m).innerHTML=`<div class="alert bad">${ic('info')}<span>File is larger than 2 MB. Split it and import in parts.</span></div>`;return}
+  const rd=new FileReader();rd.onload=()=>{const t=parseCSV(String(rd.result));const h=(t.shift()||[]).map(x=>x.trim());const miss=c.fields.map(f=>f.k).filter(k=>!h.includes(k));
+   if(miss.length){$('#ires',m).innerHTML=`<div class="alert bad">${ic('info')}<span>Missing column${miss.length>1?'s':''}: ${miss.join(', ')}.</span></div>`;return}
+   let ok=0;const errs=[],batch=[];t.forEach((r,i)=>{const o={};h.forEach((k,j)=>o[k]=(r[j]||'').trim());
+    const bad=c.fields.find(f=>(f.req&&!o[f.k])||(f.re&&!f.re.test(o[f.k]||''))||(f.sel&&!opts(f.sel).map(String).includes(o[f.k])));
+    if(bad)errs.push(`Row ${i+2}: ${bad.l} is invalid`);else{batch.push(o);ok++}});
+   if(ok)importBatch(c,batch);
+   $('#ires',m).innerHTML=`<div class="alert ${errs.length?'warn':''}">${ic('check')}<span><b>${ok} imported</b>, ${errs.length} skipped.</span></div>${errs.length?`<ul class="small muted" style="margin:8px 0 0;padding-left:18px;max-height:120px;overflow:auto">${errs.slice(0,20).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}`;};rd.readAsText(file)}}
+
+V.analytics=()=>{
+ const st=state.students.filter(s=>s.status==='Active'),T=state.teachers.length,F=state.staff.length;
+ const byG=[7,8,9].map(g=>[`Grade ${g}`,st.filter(s=>s.grade===g).length]);
+ const gM=st.filter(s=>s.gender==='M').length,gF=st.length-gM;
+ const bc=state.classes.map(c=>[c.name,st.filter(s=>s.class===c.name).length,c.grade===7?'var(--accent)':c.grade===8?'var(--c2)':'var(--c3)']);
+ const cs=bc.map(b=>b[1]),ratio=(st.length/T).toFixed(1);
+ const subj={};state.teachers.forEach(t=>subj[t.subject]=(subj[t.subject]||0)+1);
+ const dev=[['2021',171,17,9,12],['2022',184,19,10,12],['2023',196,20,11,12],['2024',203,21,11,12],['2025',211,22,12,12],['2026',216,T,F,state.facilities.length]];
+ return head('Analytics','Trends and distribution calculated from the records in Institutional data.')+
+ `<div class="stats" style="grid-template-columns:repeat(4,1fr)"><div class="stat"><div class="k">Student-to-teacher ratio</div><div class="v num">${ratio} : 1</div><div class="d">Active students per teacher</div></div>
+ <div class="stat"><div class="k">Largest class</div><div class="v num">${Math.max(...cs)}</div><div class="d">${bc.find(b=>b[1]===Math.max(...cs))[0]}</div></div>
+ <div class="stat"><div class="k">Smallest class</div><div class="v num">${Math.min(...cs)}</div><div class="d">${bc.find(b=>b[1]===Math.min(...cs))[0]}</div></div>
+ <div class="stat"><div class="k">Female / male students</div><div class="v num">${Math.round(gF/st.length*100)} / ${Math.round(gM/st.length*100)}%</div><div class="d">${gF} and ${gM} students</div></div></div>
+ <div class="cols"><section class="panel"><div class="panel-h"><div><h2>Student population growth</h2><div class="small muted">Year-on-year change: ${GROWTH.slice(1).map((g,i)=>(g[1]-GROWTH[i][1]>=0?'+':'')+(g[1]-GROWTH[i][1])).join(', ')}</div></div></div><div class="panel-b">${lineChart(GROWTH,{unit:'students'})}</div></section>
+ <section class="panel"><div class="panel-h"><h2>Students by grade</h2></div><div class="panel-b">${hbars(byG)}<p class="small muted" style="margin-top:14px">Active students only. Students on leave or transferred are excluded.</p></div></section></div>
+ <section class="panel"><div class="panel-h"><h2>Class distribution</h2><div class="legend"><span><i style="background:var(--accent)"></i>Grade 7</span><span><i style="background:var(--c2)"></i>Grade 8</span><span><i style="background:var(--c3)"></i>Grade 9</span></div></div><div class="panel-b">${vbars(bc)}</div></section>
+ <div class="cols3"><section class="panel"><div class="panel-h"><h2>Teachers by subject</h2></div><div class="panel-b">${hbars(Object.entries(subj).sort((a,b)=>b[1]-a[1]).slice(0,6))}</div></section>
+ <section class="panel"><div class="panel-h"><h2>Teacher and staff</h2></div><div class="list"><div><span>Teachers, civil servant</span><b class="num">${state.teachers.filter(t=>t.status==='Civil servant').length}</b></div><div><span>Teachers, contract</span><b class="num">${state.teachers.filter(t=>t.status==='Contract').length}</b></div><div><span>Staff, permanent</span><b class="num">${state.staff.filter(t=>t.status==='Permanent').length}</b></div><div><span>Staff, contract</span><b class="num">${state.staff.filter(t=>t.status==='Contract').length}</b></div><div><span>Staff-to-teacher</span><b class="num">${(F/T).toFixed(2)}</b></div></div></section>
+ <section class="panel"><div class="panel-h"><h2>Gender balance by grade</h2></div><div class="panel-b">${[7,8,9].map(g=>{const a=st.filter(s=>s.grade===g),f=a.filter(s=>s.gender==='F').length;return `<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><span class="small muted">Grade ${g}</span><span class="small num">${Math.round(f/a.length*100)}% female</span></div><div class="bar"><i style="width:${f/a.length*100}%"></i></div></div>`}).join('')}</div></section></div>
+ <section class="panel"><div class="panel-h"><h2>Institutional development</h2></div><div class="tbl-wrap"><table class="rtable"><thead><tr><th>Year</th><th class="r">Students</th><th class="r">Teachers</th><th class="r">Staff</th><th class="r">Facilities</th><th class="r">Ratio</th></tr></thead><tbody>${dev.map(d=>`<tr><td data-l="Year">${d[0]}</td><td class="r num" data-l="Students">${d[1]}</td><td class="r num" data-l="Teachers">${d[2]}</td><td class="r num" data-l="Staff">${d[3]}</td><td class="r num" data-l="Facilities">${d[4]}</td><td class="r num" data-l="Ratio">${(d[1]/d[2]).toFixed(1)} : 1</td></tr>`).join('')}</tbody></table></div></section>`;
+};
+</script>
+<script>
+
+const st0=()=>state.students.filter(s=>s.status==='Active');
+const REPORTS=[
+ {id:'annual',t:'Annual institutional report',d:'Enrolment, teachers, staff and facilities by year.',build:()=>({cols:[['y','Year'],['s','Students'],['t','Teachers'],['f','Staff'],['fa','Facilities']],rows:[[2021,171,17,9,12],[2022,184,19,10,12],[2023,196,20,11,12],[2024,203,21,11,12],[2025,211,22,12,12],[2026,st0().length,state.teachers.length,state.staff.length,state.facilities.length]].map(r=>({y:r[0],s:r[1],t:r[2],f:r[3],fa:r[4]}))})},
+ {id:'students',t:'Student statistics report',d:'Active students by grade and gender.',build:()=>({cols:[['g','Grade'],['m','Male'],['f','Female'],['n','Total']],rows:[7,8,9].map(g=>{const a=st0().filter(s=>s.grade===g),m=a.filter(s=>s.gender==='M').length;return{g:'Grade '+g,m,f:a.length-m,n:a.length}})})},
+ {id:'teachers',t:'Teacher statistics report',d:'Teachers by subject and employment type.',build:()=>{const S=[...new Set(state.teachers.map(t=>t.subject))];return{cols:[['s','Subject'],['c','Civil servant'],['k','Contract'],['n','Total']],rows:S.map(s=>{const a=state.teachers.filter(t=>t.subject===s),c=a.filter(t=>t.status==='Civil servant').length;return{s,c,k:a.length-c,n:a.length}})}}},
+ {id:'perf',t:'Institutional performance report',d:'Operating indicators from available records. Academic results are not part of this dataset.',build:()=>({cols:[['i','Indicator'],['v','Value']],rows:[{i:'Student-to-teacher ratio',v:(st0().length/state.teachers.length).toFixed(1)+' : 1'},{i:'Average class size',v:(st0().length/state.classes.length).toFixed(1)},{i:'Staff-to-teacher ratio',v:(state.staff.length/state.teachers.length).toFixed(2)},{i:'Facilities needing repair',v:state.facilities.filter(f=>f.condition==='Needs repair').length+' of '+state.facilities.length},{i:'Students on leave or transferred',v:state.students.length-st0().length}]})}];
+V.reports=()=>head('Reports','Generate reports from the current records.')+
+ `<div class="alert">${ic('info')}<span>PDF and Excel export is not available yet. You can preview each report and copy it as CSV.</span></div>
+ <section class="panel"><div class="list">${REPORTS.map(r=>`<div style="padding:14px 16px;flex-wrap:wrap"><div style="min-width:240px;flex:1"><h3>${r.t}</h3><div class="small muted">${r.d}</div></div><div class="row" style="gap:8px"><span class="pill plain">${esc(state.school.year)}</span><button class="btn sm" data-prev="${r.id}">Preview</button><button class="btn sm" data-csv="${r.id}">${ic('copy')}Copy CSV</button></div></div>`).join('')}</div></section>`;
+function reportModal(id){const r=REPORTS.find(x=>x.id===id),b=r.build();
+ const {m}=modal(r.t,`<div class="small muted">${esc(state.school.name)} · Academic year ${esc(state.school.year||'not set')}</div><div class="tbl-wrap" style="border:1px solid var(--line);border-radius:var(--r)"><table><thead><tr>${b.cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${b.rows.map(x=>`<tr>${b.cols.map(c=>`<td class="num">${esc(x[c[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="row"><button class="btn sm" disabled title="Not available yet">PDF</button><button class="btn sm" disabled title="Not available yet">Excel</button><span class="small faint">PDF and Excel export is not available yet.</span></div>`,`<button class="btn" data-x>Close</button><button class="btn primary" id="rc">${ic('copy')}Copy CSV</button>`);
+ $('#rc',m).onclick=()=>copyText(toCSV(b.cols,b.rows),'Report copied as CSV.')}
+
+const U={tab:'accounts'};
+V.users=()=>head('User management','Control who can see and change your school\'s data.',`<button class="btn primary" id="inv">${ic('plus')}Invite user</button>`)+
+ `<div class="panel"><div class="tabs" role="tablist" style="padding:0 8px">${[['accounts','Accounts'],['perms','Roles and permissions'],['log','Activity log']].map(([k,l])=>`<button class="tab" role="tab" aria-selected="${U.tab===k}" data-utab="${k}">${l}</button>`).join('')}</div>
+ ${U.tab==='accounts'?`<div class="tbl-wrap"><table class="rtable"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Last active</th><th></th></tr></thead><tbody>${state.users.map(u=>`<tr><td data-l="User"><b>${esc(u.name)}</b><div class="small muted">${esc(u.email)}</div></td>
+ <td data-l="Role">${u.role==='owner'?'School Owner':`<label class="sr" for="ro-${u.id}">Role for ${esc(u.name)}</label><select class="select" id="ro-${u.id}" data-role-for="${u.id}" style="width:auto;height:30px">${['admin','data','viewer'].map(k=>`<option value="${k}" ${u.role===k?'selected':''}>${ROLE[k]}</option>`).join('')}</select>`}</td>
+ <td data-l="Status"><span class="pill ${u.status==='Active'?'good':'warn'}">${u.status}</span></td><td data-l="Last active" class="muted">${u.last}</td>
+ <td data-l="" class="r">${u.role!=='owner'?`<button class="btn ghost sm danger" data-rm="${u.id}">${u.status==='Invited'?'Revoke':'Remove'}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`
+ :U.tab==='perms'?`<div class="tbl-wrap"><table><thead><tr><th>Permission</th>${Object.values(ROLE).map(r=>`<th style="text-align:center">${r}</th>`).join('')}</tr></thead><tbody>${PERM.map(p=>`<tr><td>${p[0]}</td>${p.slice(1).map(v=>`<td style="text-align:center">${v?`<span style="color:var(--good)">${ic('check')}</span><span class="sr">Allowed</span>`:'<span class="faint">–</span><span class="sr">Not allowed</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="panel-b small muted" style="border-top:1px solid var(--line)">Role definitions are fixed in this version. Use "Preview access as" in the account menu to see the app as each role. Real enforcement must also be applied in Firebase security rules.</div>`
+ :`<div class="list">${state.log.map(l=>`<div><div style="min-width:0"><div>${esc(l[1])}</div><div class="small faint">${esc(l[0])} · ${esc(l[2])}</div></div><span class="small faint" style="white-space:nowrap">${l[3]}</span></div>`).join('')}</div>`}</div>`;
+function inviteModal(){const {m,close}=modal('Invite a user',`<div class="field" data-f="e"><label for="ie">Email</label><input class="input" id="ie" type="email" placeholder="name@school.sch.id"><span class="errmsg">Enter a valid email address.</span></div><div class="field"><label for="ir">Role</label><select class="select" id="ir">${['admin','data','viewer'].map(k=>`<option value="${k}" ${k==='data'?'selected':''}>${ROLE[k]}</option>`).join('')}</select></div><p class="small muted">The invitation is added to this list. No email is sent until a backend is connected.</p>`,`<button class="btn" data-x>Cancel</button><button class="btn primary" id="is">Add invitation</button>`);
+ $('#is',m).onclick=()=>{const e=$('#ie',m).value.trim(),ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e),dup=state.users.some(u=>u.email===e);$('[data-f=e]',m).classList.toggle('err',!ok||dup);if(dup)$('.errmsg',m).textContent='This person already has an account or invitation.';if(!ok||dup)return;
+  state.users.push({id:'U'+Date.now(),name:e.split('@')[0],email:e,role:$('#ir',m).value,status:'Invited',last:'Never'});addLog('Invited '+e,'Users');close();toast('Invitation added to the list.');render()}}
+function confirmModal(msg,label,fn){const {m,close}=modal('Please confirm',`<p>${msg}</p>`,`<button class="btn" data-x>Cancel</button><button class="btn primary" id="cf">${label}</button>`);$('#cf',m).onclick=()=>{close();fn()}}
+
+const SET={tab:'inst'};
+V.settings=()=>{const s=state.school;if(!can('Institution')&&['inst','year'].includes(SET.tab))SET.tab='sec';return head('Settings','Institution, security and data preferences.')+
+ ` <div class="panel"><div class="tabs" role="tablist" style="padding:0 8px">${[['inst','Institution profile'],['year','Academic year'],['sec','Security'],['acc','Account'],['pref','Data preferences']].filter(t=>can('Institution')||!['inst','year'].includes(t[0])).map(([k,l])=>`<button class="tab" role="tab" aria-selected="${SET.tab===k}" data-stab="${k}">${l}</button>`).join('')}</div><div class="panel-b" style="max-width:640px">
+ ${SET.tab==='inst'?`<form id="s-inst" class="modal-b" style="padding:0" novalidate>${fld('sname','School name','text',`value="${esc(s.name)}"`,'','Enter the school name.')}<div class="grid2"><div class="field"><label for="npsn">NPSN</label><input class="input" id="npsn" value="${esc(s.npsn)}" disabled><span class="hint">Verified. Contact support to change.</span></div>${fld('phone','Phone','tel',`value="${esc(s.phone)}"`)}</div>${fld('address','Address','text',`value="${esc(s.address)}"`)}<div class="grid2">${fld('city','City','text',`value="${esc(s.city)}"`,'','Required.')}${fld('province','Province','text',`value="${esc(s.province)}"`,'','Required.')}</div><div><button class="btn primary" type="submit">Save changes</button></div></form>`
+ :SET.tab==='year'?`<form id="s-year" class="modal-b" style="padding:0" novalidate><div class="grid2">${fld('year','Academic year','text',`value="${esc(s.year)}"`,'Format 2026/2027','Use the format 2026/2027 with consecutive years.')}<div class="field"><label for="sem">Term</label><select class="select" id="sem"><option value="Odd semester" ${s.sem==='Odd semester'?'selected':''}>Odd semester</option><option value="Even semester" ${s.sem==='Even semester'?'selected':''}>Even semester</option></select></div></div><div class="grid2">${fld('start','Start','date',`value="${s.start}"`,'','Required.')}${fld('end','End','date',`value="${s.end}"`,'','Must be after the start date.')}</div><div><button class="btn primary" type="submit">Save changes</button></div></form>`
+ :SET.tab==='sec'?`<form id="s-pw" class="modal-b" style="padding:0" novalidate><h3>Change password</h3>${fld('cur','Current password','password','autocomplete="current-password"','','Enter your current password.')}${fld('pw','New password','password','autocomplete="new-password"','At least 8 characters, with a letter and a number.','Use at least 8 characters with a letter and a number.')}${fld('pw2','Confirm new password','password','autocomplete="new-password"','','Passwords do not match.')}<div><button class="btn primary" type="submit">Update password</button></div></form><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="row" style="justify-content:space-between"><div><h3>Two-factor authentication</h3><div class="small muted">Not available yet.</div></div><span class="pill plain">Not available</span></div>`
+ :SET.tab==='acc'?`<form id="s-acc" class="modal-b" style="padding:0" novalidate>${fld('uname','Full name','text',`value="${esc(state.user.name)}"`,'','Enter your name.')}${fld('uemail','Email','email',`value="${esc(state.user.email)}"`,'','Enter a valid email address.')}<div><button class="btn primary" type="submit">Save changes</button></div></form>`
+ :`<form id="s-pref" class="modal-b" style="padding:0"><div class="field"><label for="ps">Rows per page in data tables</label><select class="select" id="ps">${[10,25,50].map(n=>`<option ${D.size===n?'selected':''}>${n}</option>`).join('')}</select></div><div class="field"><label for="lg">Language</label><select class="select" id="lg"><option value="en" translate="no" ${LANG==='en'?'selected':''}>English</option><option value="id" translate="no" ${LANG==='id'?'selected':''}>Bahasa Indonesia</option></select></div><div class="field"><label for="df">Date format</label><select class="select" id="df"><option>DD/MM/YYYY</option><option>YYYY-MM-DD</option></select><span class="hint">Applies to reports once connected to dated records.</span></div><div><button class="btn primary" type="submit">Save preferences</button></div></form>`}
+ </div></div>`};
+</script>
+<script>
+
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+let artRaf=0,artTimer=0;
+function countTo(el,n,ms){if(!el)return;if(RM()){el.textContent=n;return}const t0=performance.now();const f=t=>{if(!document.body.contains(el))return;const p=Math.min(1,(t-t0)/ms);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function initArt(){
+ cancelAnimationFrame(artRaf);clearInterval(artTimer);
+ const cv=$('.art-cv'),art=$('.auth-art');if(!cv||!art)return;
+ const ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),small=matchMedia('(max-width:820px)').matches;
+ let W=0,H=0,tx=0,ty=0,sx=0,sy=0,mx=-999,my=-999;
+ const size=()=>{const r=art.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};size();
+ const nodes=Array.from({length:small?16:48},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:1+Math.random()*1.5}));
+ const draw=move=>{ctx.clearRect(0,0,W,H);
+  for(const n of nodes){if(move){const dx=mx-n.x,dy=my-n.y,d=Math.hypot(dx,dy);if(d<170&&d>1){n.vx+=dx/d*.012;n.vy+=dy/d*.012}n.vx*=.995;n.vy*=.995;const sp=Math.hypot(n.vx,n.vy);if(sp>.9){n.vx*=.9/sp;n.vy*=.9/sp}n.x+=n.vx;n.y+=n.vy;if(n.x<-10)n.x=W+10;if(n.x>W+10)n.x=-10;if(n.y<-10)n.y=H+10;if(n.y>H+10)n.y=-10}}
+  for(let i=0;i<nodes.length;i++){const a=nodes[i];
+   for(let j=i+1;j<nodes.length;j++){const b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){ctx.strokeStyle=`rgba(255,255,255,${(1-d/130)*.3})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+   const dm=Math.hypot(a.x-mx,a.y-my);if(dm<170){ctx.strokeStyle=`rgba(160,195,255,${(1-dm/170)*.7})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mx,my);ctx.stroke()}
+   ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,7);ctx.fill()}};
+ if(RM()){draw(false);return}
+ const frame=()=>{if(!document.body.contains(cv))return;sx+=(tx-sx)*.07;sy+=(ty-sy)*.07;art.style.setProperty('--mx',sx.toFixed(3));art.style.setProperty('--my',sy.toFixed(3));draw(true);artRaf=requestAnimationFrame(frame)};
+ frame();
+ art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;tx=(mx/r.width-.5)*2;ty=(my/r.height-.5)*2});
+ art.addEventListener('pointerleave',()=>{mx=my=-999;tx=ty=0});
+ const run=()=>countTo($('.mock-n'),216,2200);run();artTimer=setInterval(()=>{if(!$('.mock-n')){clearInterval(artTimer);return}run()},5000);
+}
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('.art-cv'))initArt()},200)});
+function navInd(){const n=$('.nav'),ind=$('.nav-ind');if(!n||!ind)return;const a=$('a[aria-current]',n);if(!a)return;const t=a.offsetTop,h=a.offsetHeight;
+ if(window.__ni!=null&&!RM()){ind.style.transition='none';ind.style.top=window.__ni+'px';ind.style.height=window.__nh+'px';void ind.offsetHeight;ind.style.transition=''}
+ ind.style.top=t+'px';ind.style.height=h+'px';window.__ni=t;window.__nh=h}
+function curtain(go){if(RM()){go();return}
+ const c=document.createElement('div');c.className='curtain';c.innerHTML='<span>EduCore</span>';document.body.append(c);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('on')));
+ setTimeout(()=>{go();setTimeout(()=>{c.classList.add('off');setTimeout(()=>c.remove(),500)},650)},620)}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b||b.disabled||RM())return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.append(sp);setTimeout(()=>sp.remove(),600)});
+</script>
+<script>
+
+const sk=(w='100%',h=14,x='')=>`<div class="skel" style="width:${w};height:${h}px;${x}"></div>`;
+const skHead=()=>`<div class="sk">${sk('180px',22)}${sk('min(340px,80%)',14,'margin-top:10px')}</div>`;
+const skStats=()=>`<div class="stats sk">${[1,2,3,4,5].map(()=>`<div class="stat" style="animation:none"><div class="k">${sk('60%',12)}</div>${sk('45%',26,'margin-top:10px')}${sk('70%',12,'margin-top:10px')}</div>`).join('')}</div>`;
+const skPanel=(h=220)=>`<div class="panel sk"><div class="panel-h">${sk('150px',16)}</div><div class="panel-b">${sk('100%',h,'border-radius:6px')}</div></div>`;
+const skRows=n=>Array.from({length:n},()=>`<div class="skel-row">${sk('14%')}${sk('30%')}${sk('18%')}${sk('12%')}</div>`).join('');
+const skTable=()=>`<div class="panel sk"><div class="panel-h">${sk('220px',34)}${sk('120px',34)}</div>${skRows(8)}</div>`;
+function skeleton(r){
+ if(['dashboard'].includes(r))return skHead()+skStats()+`<div class="cols sk">${skPanel(240)}${skPanel(240)}</div>`;
+ if(r==='analytics')return skHead()+skStats()+`<div class="cols sk">${skPanel(240)}${skPanel(240)}</div>${skPanel(180)}`;
+ if(['data','users'].includes(r))return skHead()+skTable();
+ return skHead()+`<div class="panel sk"><div class="panel-b" style="display:flex;flex-direction:column;gap:16px">${sk('40%',16)}${sk('100%',36)}${sk('100%',36)}${sk('30%',34)}</div></div>`;
+}
+const skPublic=()=>`<div class="auth">${artHTML()}<div class="auth-form"><div class="auth-l sk" style="animation:none">${sk('70%',26)}${sk('100%',36)}${sk('100%',36)}${sk('100%',40)}</div></div></div>`;
+let lt=0;const LOAD=420;
+function swapView(fn,kind,ms=LOAD){const v=$('#view');if(!v)return;const my=++lt;v.innerHTML=skeleton(kind);setTimeout(()=>{if(my!==lt)return;const v2=$('#view');if(v2){v2.innerHTML=fn();after()}},ms)}
+function dtLoad(){const el=$('#dt');if(!el)return;const my=++lt;el.innerHTML=skRows(8);setTimeout(()=>{if(my!==lt)return;const e=$('#dt');if(e)e.innerHTML=dtable()},240)}
+function after(){initArt();navInd();$$('[data-count]').forEach(el=>{const n=+el.dataset.count,t0=performance.now();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const f=t=>{const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(n*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+const PUBLIC=['landing','login','register','forgot','verify','setup','join'];
+function validEmail(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)}
+function mark(form,id,bad,msg){const f=$('[data-f='+id+']',form);if(!f)return;f.classList.toggle('err',!!bad);if(bad&&msg)$('.errmsg',f).textContent=msg}
+const strongPw=v=>v.length>=8&&/[A-Za-z]/.test(v)&&/\d/.test(v);
+function render(load=false){
+ if(state.booting){$('#root').innerHTML=skBoot();return}
+ let r=(location.hash||'#landing').slice(1).split('/')[0];state.param=(location.hash.split('/')[1]||'');
+ if(!V[r])r='landing';{const g=gate(r);if(g!==r){r=g;history.replaceState(null,'','#'+g)}}
+ const priv=!PUBLIC.includes(r);
+ if(priv&&!state.authed){location.hash='#login';return}
+ if(priv&&r!=='dashboard'&&!roleNav().some(n=>n[0]===r)){r='dashboard';history.replaceState(null,'','#dashboard')}
+ const y=window.scrollY,my=++lt;
+ document.title=(priv?(NAV.find(n=>n[0]===r)?.[1]||'')+' · ':'')+'EduCore';
+ if(load){
+  $('#root').innerHTML=priv?shell(r,skeleton(r)):(r==='landing'?V[r]():skPublic());
+  if(!priv&&r==='landing'){window.scrollTo(0,0);return}
+  setTimeout(()=>{if(my!==lt)return;if(priv){const v=$('#view');if(v){v.innerHTML=V[r]();after()}}else{$('#root').innerHTML=V[r]();after()}},LOAD);
+  window.scrollTo(0,0);return}
+ $('#root').innerHTML=priv?shell(r,V[r]()):V[r]();after();
+ window.scrollTo(0,y);
+}
+window.addEventListener('hashchange',()=>render(true));
+const root=document.getElementById('root');
+root.addEventListener('click',e=>{
+ const t=e.target;const g=t.closest('[data-go]');
+ if(g){if(g.hasAttribute('data-out')){doSignOut();return}location.hash=g.dataset.go;return}
+ if(t.closest('#umenu')){const p=$('#umenu-p'),o=p.hidden;p.hidden=!o;$('#umenu').setAttribute('aria-expanded',o);return}
+ const ro=t.closest('[data-role]');if(ro){state.role=ro.dataset.role;toast('Previewing as '+ROLE[state.role]+'.');render();return}
+ if(t.closest('[data-theme-t]')){const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark';return}
+ if(t.closest('#more')){const items=roleNav().filter(n=>['users','settings'].includes(n[0]));const {m,close}=modal('More',`<div style="display:flex;flex-direction:column;gap:4px">${items.map(n=>`<a class="btn ghost" style="justify-content:flex-start;height:44px" href="#${n[0]}">${ic(n[2])}${n[1]}</a>`).join('')}<button class="btn ghost" style="justify-content:flex-start;height:44px" data-theme-t>${ic('sun')}Toggle theme</button><button class="btn ghost danger" style="justify-content:flex-start;height:44px" id="so">${ic('logout')}Sign out</button></div>`);
+  m.addEventListener('click',ev=>{if(ev.target.closest('a')||ev.target.closest('[data-theme-t]'))close();if(ev.target.closest('#so')){close();doSignOut()}});
+  m.querySelector('[data-theme-t]').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};return}
+ const tab=t.closest('[data-tab]');if(tab){D.tab=tab.dataset.tab;D.q='';D.f='';D.sort={k:'',dir:1};D.page=1;swapView(V.data,'data',300);return}
+ const ut=t.closest('[data-utab]');if(ut){U.tab=ut.dataset.utab;swapView(V.users,'users',300);return}
+ const stb=t.closest('[data-stab]');if(stb){SET.tab=stb.dataset.stab;swapView(V.settings,'settings',300);return}
+ const so=t.closest('[data-sort]');if(so){const k=so.dataset.sort;D.sort=D.sort.k===k?{k,dir:-D.sort.dir}:{k,dir:1};dtLoad();return}
+ if(t.closest('#prev')){D.page--;dtLoad();return}
+ if(t.closest('#next')){D.page++;dtLoad();return}
+ if(t.closest('#clear')){D.q='';D.f='';render();return}
+ if(t.closest('#add')){recordForm();return}
+ if(t.closest('#imp')){importModal();return}
+ if(t.closest('#exp')){exportModal();return}
+ const ed=t.closest('[data-edit]');if(ed){recordForm(CFG[D.tab].list().find(x=>x.id===ed.dataset.edit));return}
+ const dl=t.closest('[data-del]');if(dl){const rec=CFG[D.tab].list().find(x=>x.id===dl.dataset.del);confirmModal(`Delete <b>${esc(rec.name||rec.id)}</b> from ${CFG[D.tab].label.toLowerCase()}? This cannot be undone.`,'Delete',()=>deleteRecord(rec));return}
+ const pv=t.closest('[data-prev]');if(pv){reportModal(pv.dataset.prev);return}
+ const cv=t.closest('[data-csv]');if(cv){const b=REPORTS.find(x=>x.id===cv.dataset.csv).build();copyText(toCSV(b.cols,b.rows),'Report copied as CSV.');return}
+ if(t.closest('#inv')&&state.authed&&location.hash==='#users'){inviteModal();return}
+ const rm=t.closest('[data-rm]');if(rm){removeUser(rm.dataset.rm);return}
+ if(t.closest('#back')){state.setupStep--;render();return}
+ if(t.closest('#finish')){finishSetup();return}
+ if(!t.closest('.menu')&&$('#umenu-p')&&!$('#umenu-p').hidden){$('#umenu-p').hidden=true}
+});
+root.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){D.q=t.value;D.page=1;$('#dt').innerHTML=dtable()}});
+root.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='flt'){D.f=t.value;D.page=1;dtLoad()}
+ if(t.dataset.roleFor){changeRole(t.dataset.roleFor,t.value)}});
+
+</script>
+<script type="module">
+const V='10.14.1',B='https://www.gstatic.com/firebasejs/'+V+'/';
+(async()=>{
+ try{
+  const [A,Au,Db]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
+  const app=A.initializeApp({
+   apiKey:'AIzaSyD4hif8EK1Z-CR4MobWxKu8aERA-8xs-2s',
+   authDomain:'educore-d8ae3.firebaseapp.com',
+   databaseURL:'https://educore-d8ae3-default-rtdb.asia-southeast1.firebasedatabase.app',
+   projectId:'educore-d8ae3',
+   storageBucket:'educore-d8ae3.firebasestorage.app',
+   messagingSenderId:'140585259135',
+   appId:'1:140585259135:web:df74a457c0621fd4382f4a'});
+  const auth=Au.getAuth(app),db=Db.getDatabase(app);
+  window.FB={auth,db,
+   onAuth:cb=>Au.onAuthStateChanged(auth,cb),
+   createUser:(e,p)=>Au.createUserWithEmailAndPassword(auth,e,p),
+   signIn:(e,p)=>Au.signInWithEmailAndPassword(auth,e,p),
+   signOut:()=>Au.signOut(auth),
+   sendReset:e=>Au.sendPasswordResetEmail(auth,e),
+   sendVerify:u=>Au.sendEmailVerification(u),
+   deleteUser:u=>Au.deleteUser(u),
+   changePassword:async(u,cur,next)=>{await Au.reauthenticateWithCredential(u,Au.EmailAuthProvider.credential(u.email,cur));await Au.updatePassword(u,next)},
+   ref:(p)=>p===undefined?Db.ref(db):Db.ref(db,p),
+   get:Db.get,set:Db.set,update:Db.update,remove:Db.remove,push:Db.push,onValue:Db.onValue,
+   serverTimestamp:Db.serverTimestamp,query:Db.query,limitToLast:Db.limitToLast};
+  window.dispatchEvent(new Event('fb-ready'));
+ }catch(e){window.FB_ERROR=e;window.dispatchEvent(new Event('fb-fail'))}
+})();
+</script>
+<script>
+const ek=e=>String(e).toLowerCase().replace(/\./g,',');
+const SC=['students','teachers','staff','classes','facilities'];
+const P=(x='')=>'schools/'+state.sid+(x?'/'+x:'');
+const R_=(x)=>FB.ref(P(x));
+const isAdm=()=>state.role==='owner'||state.role==='admin';
+const dstr=t=>t?new Date(t).toLocaleDateString('en-GB'):'';
+const ago=t=>{if(!t)return '';const s=(Date.now()-t)/1000;if(s<60)return 'Just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<604800)return Math.floor(s/86400)+' d ago';return dstr(t)};
+function err(e){const c=(e&&(e.code||e.message))||'';
+ if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return 'Email or password is incorrect.';
+ if(/email-already-in-use/.test(c))return 'An account with this email already exists. Sign in instead.';
+ if(/weak-password/.test(c))return 'Password is too weak. Use at least 8 characters.';
+ if(/too-many-requests/.test(c))return 'Too many attempts. Wait a few minutes and try again.';
+ if(/network/.test(c))return 'Network error. Check your connection and try again.';
+ if(/PERMISSION_DENIED|permission/i.test(c))return 'You do not have permission for this action.';
+ return 'Something went wrong. Please try again.'}
+let unsubs=[];const detach=()=>{unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[]};
+function resetState(){detach();Object.assign(state,{authed:false,sid:null,status:null,role:'viewer',inSetup:false,school:{},user:{},students:[],teachers:[],staff:[],classes:[],facilities:[],members:[],invites:[],logRaw:[],users:[],log:[]})}
+resetState();state.booting=true;
+function derive(){
+ state.students.forEach(s=>s.grade=+String(s.class||'0')[0]);
+ state.classes.forEach(c=>c.students=state.students.filter(s=>s.class===c.name).length);
+ state.classes.sort((a,b)=>a.name>b.name?1:-1);
+ state.log=state.logRaw.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).map(l=>[l.name,l.action,l.area,ago(l.ts)]);
+ const ms=state.members.slice().sort((a,b)=>(a.role==='owner'?-1:0)-(b.role==='owner'?-1:0)||(a.joinedAt||0)-(b.joinedAt||0)).map(m=>({id:m.id,name:m.name,email:m.email,role:m.role,status:'Active',last:dstr(m.joinedAt)}));
+ const iv=state.invites.map(i=>({id:'inv:'+i.id,name:String(i.email).split('@')[0],email:i.email,role:i.role,status:'Invited',last:dstr(i.createdAt)}));
+ state.users=[...ms,...iv];
+}
+let rt;const changed=()=>{clearTimeout(rt);rt=setTimeout(refreshView,150)};
+const curRoute=()=>(location.hash||'#landing').slice(1).split('/')[0];
+function refreshView(){
+ const v=$('#view');if(!v||state.booting||$('.scrim'))return;const r=curRoute();if(!V[r]||PUBLIC.includes(r))return;
+ const ae=document.activeElement,typing=ae&&v.contains(ae)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName);
+ if(r==='data'&&typing){if($('#dt'))$('#dt').innerHTML=dtable();return}
+ if(typing)return;
+ v.classList.add('static');v.innerHTML=V[r]();after();
+}
+const sub=(target,cb)=>new Promise(res=>{let f=true;const q=typeof target==='string'?R_(target):target;
+ unsubs.push(FB.onValue(q,s=>{cb(s.val());derive();if(f){f=false;res()}else changed()},e=>{console.warn('read failed',e&&e.code);if(f){f=false;res()}}))});
+const toArr=v=>Object.entries(v||{}).map(([id,r])=>({id,...r}));
+async function attach(){
+ const ps=[];
+ SC.forEach(c=>ps.push(sub(c,v=>{state[c]=toArr(v)})));
+ ps.push(sub('profile',v=>{if(v){state.school=v;state.status=v.status}}));
+ if(isAdm()){
+  ps.push(sub('members',v=>{state.members=toArr(v)}));
+  ps.push(sub('invites',v=>{state.invites=toArr(v)}));
+  ps.push(sub(FB.query(R_('log'),FB.limitToLast(60)),v=>{state.logRaw=Object.values(v||{})}));
+ }else state.members=[{id:state.user.uid,name:state.user.name,email:state.user.email,role:state.role,joinedAt:null}];
+ await Promise.all(ps);derive();
+}
+async function loadSession(user){
+ detach();state.authed=true;
+ state.user={uid:user.uid,name:(state.user&&state.user.name)||String(user.email).split('@')[0],email:user.email,verified:user.emailVerified};
+ const sid=(await FB.get(FB.ref('userSchools/'+user.uid))).val();
+ if(!sid){state.sid=null;return}
+ state.sid=sid;
+ const [pS,mS]=await Promise.all([FB.get(R_('profile')),FB.get(R_('members/'+user.uid))]);
+ const p=pS.val(),m=mS.val();
+ if(!p||!m){state.sid=null;return}
+ state.school=p;state.status=p.status;state.role=m.role;state.user.name=m.name;
+ if(p.status==='active'){state.inSetup=isAdm()&&!p.year;await attach()}
+}
+function gate(r){
+ if(!state.authed)return r;
+ if(!state.sid)return r==='join'||r==='register'?r:'join';
+ if(state.status!=='active')return r==='verify'?r:'verify';
+ if(state.inSetup)return 'setup';
+ if(['login','register','forgot','verify','join','setup'].includes(r))return 'dashboard';
+ return r;
+}
+function addLog(action,area){try{FB.push(R_('log'),{uid:state.user.uid,name:String(state.user.name).slice(0,80),action:String(action).slice(0,200),area:String(area).slice(0,40),ts:FB.serverTimestamp()}).catch(()=>{})}catch(e){}}
+function coerce(c,v){const o={};c.fields.forEach(f=>{const x=String(v[f.k]==null?'':v[f.k]).trim();if(f.num){if(x!=='')o[f.k]=Number(x)}else o[f.k]=x});if(D.tab==='classes')o.grade=+o.name[0];return o}
+async function saveRecord(rec,vals,close,btn){
+ const c=CFG[D.tab];btn.disabled=true;
+ try{const out=coerce(c,vals);
+  if(rec)await FB.update(R_(D.tab+'/'+rec.id),{...out,updatedAt:FB.serverTimestamp()});
+  else{const k=FB.push(R_(D.tab)).key;await FB.set(R_(D.tab+'/'+k),{...out,createdAt:FB.serverTimestamp()})}
+  addLog((rec?'Edited ':'Added ')+c.noun+' '+(vals.name||''),c.label);close();toast(rec?'Changes saved.':'Record added.');
+ }catch(e){btn.disabled=false;toast(err(e))}
+}
+async function deleteRecord(rec){const c=CFG[D.tab];try{await FB.remove(R_(D.tab+'/'+rec.id));addLog('Deleted '+c.noun+' '+(rec.name||''),c.label);toast('Record deleted.')}catch(e){toast(err(e))}}
+async function importBatch(c,rows){
+ try{const upd={};rows.forEach(o=>{const k=FB.push(R_(D.tab)).key;upd[k]={...coerce(c,o),createdAt:FB.serverTimestamp()}});
+  await FB.update(R_(D.tab),upd);addLog('Imported '+rows.length+' '+c.label.toLowerCase(),c.label);toast(rows.length+' records saved.');
+ }catch(e){toast(err(e))}
+}
+const inviteLink=()=>location.origin+location.pathname+'#join/'+state.sid;
+async function createInvite(email,role){
+ email=email.trim().toLowerCase();
+ if(state.members.some(m=>String(m.email).toLowerCase()===email))throw {message:'This person already has an account here.'};
+ await FB.set(R_('invites/'+ek(email)),{email,role,createdAt:FB.serverTimestamp(),invitedBy:state.user.uid});
+ addLog('Invited '+email,'Users');
+}
+async function changeRole(id,role){const u=state.users.find(x=>x.id===id);if(!u)return;
+ try{if(id.startsWith('inv:'))await FB.update(R_('invites/'+id.slice(4)),{role});else await FB.update(R_('members/'+id),{role});addLog('Changed role of '+u.email+' to '+ROLE[role],'Users');toast('Role updated.')}catch(e){toast(err(e));refreshView()}}
+function removeUser(id){const u=state.users.find(x=>x.id===id);if(!u)return;
+ confirmModal(`${u.status==='Invited'?'Revoke the invitation for':'Remove access for'} <b>${esc(u.email)}</b>?`,u.status==='Invited'?'Revoke':'Remove',async()=>{
+  try{await FB.remove(id.startsWith('inv:')?R_('invites/'+id.slice(4)):R_('members/'+id));addLog('Removed '+u.email,'Users');toast('Done.')}catch(e){toast(err(e))}})}
+function inviteModal(){
+ const roles=state.role==='owner'?['admin','data','viewer']:['data','viewer'];
+ const {m,close}=modal('Invite a user',`<div class="field" data-f="e"><label for="ie">Email</label><input class="input" id="ie" type="email" placeholder="name@school.sch.id"><span class="errmsg">Enter a valid email address.</span></div><div class="field"><label for="ir">Role</label><select class="select" id="ir">${roles.map(k=>`<option value="${k}" ${k==='data'?'selected':''}>${ROLE[k]}</option>`).join('')}</select></div><p class="small muted">EduCore does not send email yet. After you add the invitation, copy the link and send it to the person. They must register with this same email address and verify it.</p>`,`<button class="btn" data-x>Cancel</button><button class="btn primary" id="is">Create invitation</button>`);
+ $('#is',m).onclick=async()=>{const e=$('#ie',m).value.trim(),ok=validEmail(e)&&!/[#$\[\]\/]/.test(e);$('[data-f=e]',m).classList.toggle('err',!ok);if(!ok)return;
+  $('#is',m).disabled=true;
+  try{await createInvite(e,$('#ir',m).value);close();inviteLinkModal(e)}catch(x){$('#is',m).disabled=false;toast(x&&x.message&&!x.code?x.message:err(x))}}}
+function inviteLinkModal(email){const l=inviteLink();const {m}=modal('Invitation ready',`<p>Send this link to <b>${esc(email)}</b>:</p><input class="input mono" readonly id="il" value="${esc(l)}"><p class="small muted">They open the link, register with that email, verify it, then join.</p>`,`<button class="btn" data-x>Done</button><button class="btn primary" id="ilc">${ic('copy')}Copy link</button>`);
+ $('#ilc',m).onclick=()=>copyText(l,'Link copied.');$('#il',m).onfocus=e=>e.target.select()}
+async function finishSetup(){state.inSetup=false;toast('Setup complete.');addLog('Completed school setup','Settings');curtain(()=>{location.hash='#dashboard';render(true)})}
+function doSignOut(){state.hold=true;FB.signOut().finally(()=>{resetState();state.booting=false;state.hold=false;toast('Signed out.');if(location.hash!=='#login')location.hash='#login';else render(true)})}
+async function checkStatus(btn){if(btn)btn.disabled=true;try{state.booting=true;await loadSession(FB.auth.currentUser)}catch(e){toast(err(e))}state.booting=false;render(true);if(state.status!=='active')toast('Still waiting for verification.')}
+const skBoot=()=>`<div style="min-height:100vh;display:grid;place-items:center"><div style="width:min(320px,80%);display:flex;flex-direction:column;gap:14px;align-items:center"><div class="brand">EduCore</div>${sk('100%',10)}${sk('70%',10)}</div></div>`;
+</script>
+<script>
+
+const activeSt=()=>state.students.filter(s=>s.status==='Active');
+const intake=()=>{const m={};state.students.forEach(s=>{if(s.entryYear)m[s.entryYear]=(m[s.entryYear]||0)+1});return Object.keys(m).map(Number).sort((a,b)=>a-b).slice(-8).map(y=>[String(y),m[y]])};
+const emptyNote=(t,b)=>`<div class="empty"><h3>${t}</h3><p>${b}</p></div>`;
+V.dashboard=()=>{
+ const S=activeSt().length,T=state.teachers.length,F=state.staff.length,C=state.classes.length,it=intake();
+ const none=!state.students.length&&!T&&!F&&!C;
+ const comp=[['Students',state.students.length],['Teachers',T],['Staff',F],['Classes',C],['Facilities',state.facilities.length]];
+ const rows=state.log.slice(0,5);
+ return head('Dashboard',`Institutional overview${state.school.year?' for academic year '+esc(state.school.year):''}`,`<button class="btn" data-go="#reports">${ic('file')}Reports</button>${can('Create')?`<button class="btn primary" data-go="#data">${ic('plus')}Add records</button>`:''}`)+
+ (none?`<div class="alert">${ic('info')}<span>This workspace has no records yet. Add records or import a CSV in Institutional data and the statistics below will fill in.</span></div>`:'')+
+ `<div class="stats"><div class="stat"><div class="k">Active students</div><div class="v num" data-count="${S}">${fmt(S)}</div><div class="d">${fmt(state.students.length)} on record</div></div>
+ <div class="stat"><div class="k">Teachers</div><div class="v num" data-count="${T}">${T}</div><div class="d">${T?'Ratio 1 : '+(S/T).toFixed(1):'No teachers yet'}</div></div>
+ <div class="stat"><div class="k">Staff</div><div class="v num" data-count="${F}">${F}</div><div class="d">${state.staff.filter(s=>s.status==='Contract').length} on contract</div></div>
+ <div class="stat"><div class="k">Classes</div><div class="v num" data-count="${C}">${C}</div><div class="d">${C?'Avg '+(S/C).toFixed(1)+' per class':'No classes yet'}</div></div>
+ <div class="stat"><div class="k">Academic year</div><div class="v">${esc(state.school.year||'Not set')}</div><div class="d">${esc(state.school.sem||'')}</div></div></div>
+ <div class="cols"><section class="panel"><div class="panel-h"><div><h2>New students by entry year</h2><div class="small muted">Students on record, grouped by the year they entered</div></div><a href="#analytics" class="small">Open analytics</a></div><div class="panel-b">${it.length?vbars(it,{w:640,h:220}):emptyNote('No entry years yet','Add students with an entry year to see enrolment by year.')}</div></section>
+ <section class="panel"><div class="panel-h"><h2>Data status</h2></div><div class="list">${comp.map(c=>`<div><span>${c[0]}</span><span class="pill ${c[1]?'good':'warn'}">${c[1]?fmt(c[1])+' records':'No records'}</span></div>`).join('')}<div><span>Attendance feed</span><span class="pill plain">Not connected</span></div></div></section></div>
+ <div class="cols"><section class="panel"><div class="panel-h"><h2>Attendance summary</h2><span class="pill plain">Not connected</span></div>${emptyNote('No attendance source linked','Daily and monthly attendance summaries will appear here once a source is connected.')}</section>
+ ${isAdm()?`<section class="panel"><div class="panel-h"><h2>Recent activity</h2><a href="#users" class="small">View log</a></div>${rows.length?`<div class="list">${rows.map(l=>`<div><div style="min-width:0"><div>${esc(l[1])}</div><div class="small faint">${esc(l[0])}</div></div><span class="small faint" style="white-space:nowrap">${l[3]}</span></div>`).join('')}</div>`:emptyNote('No activity yet','Changes made by your team are listed here.')}</section>`
+ :`<section class="panel"><div class="panel-h"><h2>Your access</h2></div><div class="panel-b"><p><b>${ROLE[state.role]}</b></p><p class="muted" style="margin-top:6px">${can('Create')?'You can add and edit records, import and export data, and generate reports.':'You can view data, analytics and reports.'}</p></div></section>`}</div>`;
+};
+V.analytics=()=>{
+ const st=activeSt(),T=state.teachers.length,F=state.staff.length,it=intake();
+ if(!st.length)return head('Analytics','Trends and distribution calculated from the records in Institutional data.')+`<section class="panel">${emptyNote('Nothing to analyse yet','Add active student records first. Charts and ratios are calculated from them.')}<div style="text-align:center;padding-bottom:24px"><button class="btn" data-go="#data">${ic('db')}Open institutional data</button></div></section>`;
+ const gM=st.filter(s=>s.gender==='M').length,gF=st.length-gM;
+ const bc=state.classes.map(c=>[c.name,st.filter(s=>s.class===c.name).length,c.grade===7?'var(--accent)':c.grade===8?'var(--c2)':'var(--c3)']);
+ const cs=bc.map(b=>b[1]),mx=cs.length?Math.max(...cs):0,mn=cs.length?Math.min(...cs):0;
+ const subj={};state.teachers.forEach(t=>subj[t.subject]=(subj[t.subject]||0)+1);
+ const byG=[7,8,9].map(g=>[`Grade ${g}`,st.filter(s=>s.grade===g).length]);
+ let cum=0;const itRows=it.map(r=>{cum+=r[1];return[r[0],r[1],cum]});
+ return head('Analytics','Trends and distribution calculated from the records in Institutional data.')+
+ `<div class="stats" style="grid-template-columns:repeat(4,1fr)"><div class="stat"><div class="k">Student-to-teacher ratio</div><div class="v num">${T?(st.length/T).toFixed(1)+' : 1':'None'}</div><div class="d">${T?'Active students per teacher':'No teachers on record'}</div></div>
+ <div class="stat"><div class="k">Largest class</div><div class="v num">${cs.length?mx:'None'}</div><div class="d">${cs.length?bc.find(b=>b[1]===mx)[0]:'No classes on record'}</div></div>
+ <div class="stat"><div class="k">Smallest class</div><div class="v num">${cs.length?mn:'None'}</div><div class="d">${cs.length?bc.find(b=>b[1]===mn)[0]:'No classes on record'}</div></div>
+ <div class="stat"><div class="k">Female / male students</div><div class="v num">${Math.round(gF/st.length*100)} / ${Math.round(gM/st.length*100)}%</div><div class="d">${gF} and ${gM} students</div></div></div>
+ <div class="cols"><section class="panel"><div class="panel-h"><div><h2>New students by entry year</h2><div class="small muted">Students on record, grouped by the year they entered</div></div></div><div class="panel-b">${it.length?vbars(it,{w:640,h:220}):emptyNote('No entry years yet','Entry year is required when adding a student.')}</div></section>
+ <section class="panel"><div class="panel-h"><h2>Active students by grade</h2></div><div class="panel-b">${hbars(byG,{max:Math.max(1,...byG.map(g=>g[1]))})}<p class="small muted" style="margin-top:14px">Students on leave or transferred are excluded.</p></div></section></div>
+ <section class="panel"><div class="panel-h"><h2>Class distribution</h2><div class="legend"><span><i style="background:var(--accent)"></i>Grade 7</span><span><i style="background:var(--c2)"></i>Grade 8</span><span><i style="background:var(--c3)"></i>Grade 9</span></div></div><div class="panel-b">${bc.length?vbars(bc):emptyNote('No classes yet','Create classes in Institutional data to see how students are distributed.')}</div></section>
+ <div class="cols3"><section class="panel"><div class="panel-h"><h2>Teachers by subject</h2></div><div class="panel-b">${T?hbars(Object.entries(subj).sort((a,b)=>b[1]-a[1]).slice(0,6)):emptyNote('No teachers yet','')}</div></section>
+ <section class="panel"><div class="panel-h"><h2>Teacher and staff</h2></div><div class="list"><div><span>Teachers, civil servant</span><b class="num">${state.teachers.filter(t=>t.status==='Civil servant').length}</b></div><div><span>Teachers, contract</span><b class="num">${state.teachers.filter(t=>t.status==='Contract').length}</b></div><div><span>Staff, permanent</span><b class="num">${state.staff.filter(t=>t.status==='Permanent').length}</b></div><div><span>Staff, contract</span><b class="num">${state.staff.filter(t=>t.status==='Contract').length}</b></div><div><span>Staff-to-teacher</span><b class="num">${T?(F/T).toFixed(2):'None'}</b></div></div></section>
+ <section class="panel"><div class="panel-h"><h2>Female share by grade</h2></div><div class="panel-b">${[7,8,9].map(g=>{const a=st.filter(s=>s.grade===g);if(!a.length)return '';const f=a.filter(s=>s.gender==='F').length;return `<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><span class="small muted">Grade ${g}</span><span class="small num">${Math.round(f/a.length*100)}% female</span></div><div class="bar"><i style="width:${f/a.length*100}%"></i></div></div>`}).join('')}</div></section></div>
+ ${itRows.length?`<section class="panel"><div class="panel-h"><h2>Entry years</h2></div><div class="tbl-wrap"><table class="rtable"><thead><tr><th>Entry year</th><th class="r">New students</th><th class="r">Cumulative</th></tr></thead><tbody>${itRows.map(d=>`<tr><td data-l="Entry year">${d[0]}</td><td class="r num" data-l="New students">${d[1]}</td><td class="r num" data-l="Cumulative">${d[2]}</td></tr>`).join('')}</tbody></table></div></section>`:''}`;
+};
+REPORTS[0].d='Key counts for the current academic year.';
+REPORTS[0].build=()=>({cols:[['i','Indicator'],['v','Value']],rows:[{i:'Academic year',v:state.school.year||'Not set'},{i:'Active students',v:activeSt().length},{i:'Teachers',v:state.teachers.length},{i:'Staff',v:state.staff.length},{i:'Classes',v:state.classes.length},{i:'Facilities',v:state.facilities.length}]});
+REPORTS[3].build=()=>{const S=activeSt().length,T=state.teachers.length,C=state.classes.length;return{cols:[['i','Indicator'],['v','Value']],rows:[{i:'Student-to-teacher ratio',v:T?(S/T).toFixed(1)+' : 1':'No teachers'},{i:'Average class size',v:C?(S/C).toFixed(1):'No classes'},{i:'Staff-to-teacher ratio',v:T?(state.staff.length/T).toFixed(2):'No teachers'},{i:'Facilities needing repair',v:state.facilities.filter(f=>f.condition==='Needs repair').length+' of '+state.facilities.length},{i:'Students on leave or transferred',v:state.students.length-S}]}};
+V.users=()=>head('User management','Control who can see and change your school\'s data.',`<button class="btn primary" id="inv">${ic('plus')}Invite user</button>`)+
+ `<div class="panel"><div class="tabs" role="tablist" style="padding:0 8px">${[['accounts','Accounts'],['perms','Roles and permissions'],['log','Activity log']].map(([k,l])=>`<button class="tab" role="tab" aria-selected="${U.tab===k}" data-utab="${k}">${l}</button>`).join('')}</div>
+ ${U.tab==='accounts'?`<div class="tbl-wrap"><table class="rtable"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Since</th><th></th></tr></thead><tbody>${state.users.map(u=>{
+  const self=u.id===state.user.uid,inv=u.status==='Invited';
+  const canRole=u.role!=='owner'&&!self&&(inv?isAdm():state.role==='owner');
+  const canRm=u.role!=='owner'&&!self&&(inv?isAdm():(state.role==='owner'||(state.role==='admin'&&['data','viewer'].includes(u.role))));
+  return `<tr><td data-l="User"><b>${esc(u.name)}</b>${self?' <span class="faint small">(you)</span>':''}<div class="small muted">${esc(u.email)}</div></td>
+  <td data-l="Role">${canRole?`<label class="sr" for="ro-${esc(u.id)}">Role for ${esc(u.name)}</label><select class="select" id="ro-${esc(u.id)}" data-role-for="${esc(u.id)}" style="width:auto;height:30px">${['admin','data','viewer'].map(k=>`<option value="${k}" ${u.role===k?'selected':''}>${ROLE[k]}</option>`).join('')}</select>`:ROLE[u.role]}</td>
+  <td data-l="Status"><span class="pill ${inv?'warn':'good'}">${u.status}</span></td><td data-l="Since" class="muted">${esc(u.last)}</td>
+  <td data-l="" class="r">${inv?`<button class="btn ghost sm" data-copyinv="1">${ic('copy')}Copy link</button>`:''}${canRm?`<button class="btn ghost sm danger" data-rm="${esc(u.id)}">${inv?'Revoke':'Remove'}</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`
+ :U.tab==='perms'?`<div class="tbl-wrap"><table><thead><tr><th>Permission</th>${Object.values(ROLE).map(r=>`<th style="text-align:center">${r}</th>`).join('')}</tr></thead><tbody>${PERM.map(p=>`<tr><td>${p[0]}</td>${p.slice(1).map(v=>`<td style="text-align:center">${v?`<span style="color:var(--good)">${ic('check')}</span><span class="sr">Allowed</span>`:'<span class="faint">–</span><span class="sr">Not allowed</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="panel-b small muted" style="border-top:1px solid var(--line)">Role definitions are fixed. They are enforced by the database security rules, not only by this interface.</div>`
+ :state.log.length?`<div class="list">${state.log.map(l=>`<div><div style="min-width:0"><div>${esc(l[1])}</div><div class="small faint">${esc(l[0])} · ${esc(l[2])}</div></div><span class="small faint" style="white-space:nowrap">${l[3]}</span></div>`).join('')}</div>`:emptyNote('No activity yet','Changes made by your team are listed here.')}</div>`;
+V.verify=()=>{const st=state.status,sus=st==='suspended';
+ const S=[['Application submitted','We received your school details.'],['Registration number and contact check',sus?'This workspace is suspended. Contact support.':'We are reviewing your NPSN and contact details. This usually takes 1 to 2 working days.'],['Workspace activated','You can complete school setup.']];
+ return authWrap(`<div><h1>Verifying ${esc(state.school.name||'your school')}</h1><p class="muted" style="margin-top:4px">We confirm every institution before opening a workspace, so student data is only held for real schools.</p></div>
+ <div class="tl">${S.map((s,i)=>`<div><span class="dot ${i<1?'done':i===1?'cur':''}">${i<1?ic('check'):''}</span><div><b>${s[0]}</b><div class="small muted">${s[1]}</div></div></div>`).join('')}</div>
+ <div class="row"><button class="btn primary" id="chk">Check status</button><button class="btn" data-go="#login" data-out>Sign out</button></div>`)};
+const J={mode:'new'};
+V.join=()=>{const code=state.param||'';
+ if(state.authed){const ok=state.user.verified;
+  return authWrap(`<div><h1>Join your school's workspace</h1><p class="muted" style="margin-top:4px">Signed in as ${esc(state.user.email)}.</p></div>
+  ${ok?'':`<div class="alert warn">${ic('info')}<span>Verify your email address first. We sent a link to ${esc(state.user.email)}.</span></div><div class="row"><button class="btn" id="resend">Resend email</button><button class="btn" id="verified">I have verified</button></div>`}
+  <form id="f-join" class="modal-b" style="padding:0" novalidate>${fld('code','Invitation code','text',`value="${esc(code)}"`,'It is the last part of the invitation link.','Enter the invitation code.')}<button class="btn primary lg" type="submit" ${ok?'':'disabled'}>Join workspace</button></form>
+  <div class="row"><a href="#register">Register a new institution</a><button class="btn ghost sm" data-go="#login" data-out>Sign out</button></div>`)}
+ const nw=J.mode==='new';
+ return authWrap(`<div><h1>${nw?'Create your account':'Sign in to join'}</h1><p class="muted" style="margin-top:4px">Use the email address your invitation was sent to.</p></div>
+ <form id="f-joinauth" class="modal-b" style="padding:0" novalidate>${fld('code','Invitation code','text',`value="${esc(code)}"`,'','Enter the invitation code.')}${nw?fld('name','Full name','text','autocomplete="name"','','Enter your name.'):''}
+ ${fld('email','Email','email','autocomplete="username"','','Enter a valid email address.')}${fld('pw','Password','password',`autocomplete="${nw?'new':'current'}-password"`,nw?'At least 8 characters, with a letter and a number.':'','Use at least 8 characters'+(nw?' with a letter and a number.':'.'))}
+ <button class="btn primary lg" type="submit">${nw?'Create account':'Sign in'}</button></form><p class="muted">${nw?'Already have an account?':'New here?'} <a href="#" id="jm">${nw?'Sign in':'Create an account'}</a></p>`)};
+</script>
+<script>
+let LANG='en';try{LANG=localStorage.getItem('educore.lang')==='id'?'id':'en'}catch(e){}
+document.documentElement.lang=LANG;
+const ID={"(you)": "(Anda)", "8 digits": "8 digit", "4 roles": "4 peran", "A school is activated only after its identity and registration number are checked.": "Sekolah baru diaktifkan setelah identitas dan nomor registrasinya diperiksa.", "Academic year": "Tahun ajaran", "Accept the invitation to start working with your team.": "Terima undangan untuk mulai bekerja bersama tim Anda.", "Account": "Akun", "Accounts": "Akun", "Active": "Aktif", "Active students": "Siswa aktif", "Active students by grade": "Siswa aktif per tingkat", "Active students by grade and gender.": "Siswa aktif per tingkat dan jenis kelamin.", "Active students per teacher": "Siswa aktif per guru", "Activity log": "Log aktivitas", "Add active student records first. Charts and ratios are calculated from them.": "Tambahkan data siswa aktif terlebih dahulu. Grafik dan rasio dihitung dari data tersebut.", "Add class": "Tambah kelas", "Add facility": "Tambah fasilitas", "Add invitation": "Tambah undangan", "Add records": "Tambah data", "Add staff member": "Tambah staf", "Add student": "Tambah siswa", "Add teacher": "Tambah guru", "Add students with an entry year to see enrolment by year.": "Tambahkan siswa beserta tahun masuk untuk melihat pendaftaran per tahun.", "Address": "Alamat", "Administration": "Administrasi", "After verification your workspace is created.": "Setelah verifikasi, ruang kerja Anda dibuat.", "The figures in this preview are sample data": "Angka pada pratinjau ini hanyalah data contoh", "Allowed": "Diizinkan", "Already have an account?": "Sudah punya akun?", "Already registered?": "Sudah terdaftar?", "Analytics": "Analitik", "Annual institutional report": "Laporan tahunan institusi", "Annual report": "Laporan tahunan", "Annual reports": "Laporan tahunan", "Any condition": "Semua kondisi", "Any grade": "Semua tingkat", "Any role": "Semua peran", "Any status": "Semua status", "Any subject": "Semua mata pelajaran", "Application submitted": "Pengajuan diterima", "Applies to reports once connected to dated records.": "Berlaku untuk laporan setelah terhubung ke data bertanggal.", "Arts": "Seni", "At least 8 characters, with a letter and a number.": "Minimal 8 karakter, berisi huruf dan angka.", "Attendance feed": "Sumber absensi", "Attendance summary": "Ringkasan absensi", "Average class size": "Rata-rata ukuran kelas", "Back": "Kembali", "Back to sign in": "Kembali ke halaman masuk", "Bar chart of students per class": "Grafik batang siswa per kelas", "Building": "Gedung", "Built for the people who keep the school's records": "Dibuat untuk orang yang mengelola data sekolah", "CSV (copy to clipboard)": "CSV (salin ke clipboard)", "CSV file": "File CSV", "Cancel": "Batal", "Change password": "Ubah kata sandi", "Change roles & permissions": "Ubah peran & izin", "Check status": "Cek status", "City": "Kota", "City / regency": "Kota / kabupaten", "Civics": "PPKn", "Civil servant": "PNS", "Class": "Kelas", "Class distribution": "Sebaran kelas", "Class name": "Nama kelas", "Classes": "Kelas", "Clear filters": "Hapus filter", "Close": "Tutup", "Colleague email": "Email rekan kerja", "Condition": "Kondisi", "Confirm authorisation to continue.": "Konfirmasi wewenang Anda untuk melanjutkan.", "Confirm institution profile": "Konfirmasi profil institusi", "Confirm new password": "Konfirmasi kata sandi baru", "Contact": "Kontak", "Continue": "Lanjutkan", "Contract": "Kontrak", "Control who can see and change your school's data.": "Atur siapa yang dapat melihat dan mengubah data sekolah Anda.", "Copy": "Salin", "Copy CSV": "Salin CSV", "Copy link": "Salin tautan", "Create & edit records": "Tambah & ubah data", "Create a class first in the Classes tab.": "Buat kelas terlebih dahulu di tab Kelas.", "Create a verified workspace for your school.": "Buat ruang kerja terverifikasi untuk sekolah Anda.", "Create a workspace for your school. You will be its School Owner.": "Buat ruang kerja untuk sekolah Anda. Anda akan menjadi Pemilik Sekolah.", "Create account": "Buat akun", "Create an account": "Buat akun", "Create invitation": "Buat undangan", "Create your account": "Buat akun Anda", "Cumulative": "Kumulatif", "Current password": "Kata sandi saat ini", "Current search and filter": "Pencarian dan filter saat ini", "Current term": "Semester berjalan", "Daily and monthly attendance summaries will appear here once a source is connected.": "Ringkasan absensi harian dan bulanan akan tampil di sini setelah sumber data terhubung.", "Dashboard": "Dasbor", "Data Manager": "Pengelola Data", "Data is scoped to one school. There are no public pages that expose student or teacher records.": "Data dibatasi untuk satu sekolah. Tidak ada halaman publik yang menampilkan data siswa atau guru.", "Data preferences": "Preferensi data", "Data status": "Status data", "Date format": "Format tanggal", "Delete": "Hapus", "Delete records": "Hapus data", "Done": "Selesai", "Each school gets an isolated workspace. Personal records are visible only to signed-in staff with the right role.": "Setiap sekolah mendapat ruang kerja terpisah. Data pribadi hanya terlihat oleh staf yang masuk dengan peran yang sesuai.", "Edit": "Ubah", "Edit in Settings": "Ubah di Pengaturan", "Edit student": "Ubah siswa", "Edit class": "Ubah kelas", "Edit teacher": "Ubah guru", "Edit staff member": "Ubah staf", "Edit facility": "Ubah fasilitas", "EduCore does not send email yet. After you add the invitation, copy the link and send it to the person. They must register with this same email address and verify it.": "EduCore belum mengirim email. Setelah undangan dibuat, salin tautannya dan kirim sendiri ke orangnya. Mereka harus mendaftar dengan alamat email yang sama dan memverifikasinya.", "EduCore gives principals and administrators a single workspace to maintain student, teacher and facility records, track enrolment trends and produce annual reports.": "EduCore memberi kepala sekolah dan administrator satu ruang kerja untuk mengelola data siswa, guru, dan fasilitas, memantau tren pendaftaran, dan menyusun laporan tahunan.", "EduCore. Student and teacher data is visible only to signed-in members of each school.": "EduCore. Data siswa dan guru hanya terlihat oleh anggota sekolah yang sudah masuk.", "Education Data & Intelligence Platform": "Platform Data & Intelijen Pendidikan", "Education level": "Jenjang pendidikan", "Email": "Email", "Email or password is incorrect.": "Email atau kata sandi salah.", "Employment": "Status kepegawaian", "End": "Selesai", "Enrolment": "Pendaftaran", "Enrolment, 2021 to 2026": "Pendaftaran, 2021 sampai 2026", "Enter a four digit year, for example 2026.": "Masukkan tahun empat digit, misalnya 2026.", "Enter a name of 3 to 60 characters.": "Masukkan nama 3 sampai 60 karakter.", "Enter a name of 3 to 80 characters.": "Masukkan nama 3 sampai 80 karakter.", "Enter a room code, for example R-101.": "Masukkan kode ruang, misalnya R-101.", "Enter a valid email address.": "Masukkan alamat email yang valid.", "Enter a whole number from 1 to 9999.": "Masukkan bilangan bulat dari 1 sampai 9999.", "Enter a year between 1980 and 2029.": "Masukkan tahun antara 1980 dan 2029.", "Enter the invitation code.": "Masukkan kode undangan.", "Enter the official school name.": "Masukkan nama resmi sekolah.", "Enter the school name.": "Masukkan nama sekolah.", "Enter your current password.": "Masukkan kata sandi Anda saat ini.", "Enter your email and we will send reset instructions.": "Masukkan email Anda dan kami akan mengirim petunjuk reset.", "Enter your name.": "Masukkan nama Anda.", "Entry": "Masuk", "Entry year": "Tahun masuk", "Entry years": "Tahun masuk", "Equipment": "Peralatan", "Even semester": "Semester genap", "Excel": "Excel", "Excel .xlsx (needs server)": "Excel .xlsx (perlu server)", "Export": "Ekspor", "Facilities": "Fasilitas", "Facilities needing repair": "Fasilitas perlu perbaikan", "Facility name": "Nama fasilitas", "Fair": "Cukup", "Female": "Perempuan", "Female / male students": "Siswa perempuan / laki-laki", "Female share by grade": "Proporsi perempuan per tingkat", "File downloads are not available yet. CSV is copied so you can paste it into a spreadsheet.": "Unduhan file belum tersedia. CSV disalin agar bisa ditempel ke spreadsheet.", "Fix the highlighted fields.": "Perbaiki kolom yang ditandai.", "Forgot password?": "Lupa kata sandi?", "Format": "Format", "Format 2026/2027": "Format 2026/2027", "Full name": "Nama lengkap", "Gender": "Jenis kelamin", "Generate institutional, student and teacher statistics reports from current data.": "Buat laporan statistik institusi, siswa, dan guru dari data terkini.", "Generate reports": "Buat laporan", "Generate reports from the current records.": "Buat laporan dari data terkini.", "Go to dashboard": "Ke dasbor", "Good": "Baik", "Grade": "Tingkat", "Grade 7": "Kelas 7", "Grade 8": "Kelas 8", "Grade 9": "Kelas 9", "Homeroom teacher": "Wali kelas", "I am authorised to register this school and agree to protect student and teacher personal data.": "Saya berwenang mendaftarkan sekolah ini dan setuju melindungi data pribadi siswa dan guru.", "I have verified": "Saya sudah verifikasi", "ICT": "TIK", "If an account exists for that address, a reset link has been sent.": "Jika ada akun dengan alamat tersebut, tautan reset sudah dikirim.", "Import": "Impor", "Import & export data": "Impor & ekspor data", "Indicator": "Indikator", "Indonesian": "Bahasa Indonesia", "Institution profile": "Profil institusi", "Institution settings & security": "Pengaturan & keamanan institusi", "Institution, security and data preferences.": "Pengaturan institusi, keamanan, dan preferensi data.", "Institutional": "Institusi", "Institutional data": "Data institusi", "Institutional performance report": "Laporan kinerja institusi", "Invitation code": "Kode undangan", "Invitation ready": "Undangan siap", "Invite & manage users": "Undang & kelola pengguna", "Invite a user": "Undang pengguna", "Invite user": "Undang pengguna", "Invite your team": "Undang tim Anda", "Invited": "Diundang", "Isolated workspace": "Ruang kerja terpisah", "Isolated workspaces": "Ruang kerja terpisah", "It is the last part of the invitation link.": "Ini adalah bagian terakhir dari tautan undangan.", "Janitorial": "Kebersihan", "Join workspace": "Gabung ruang kerja", "Join your school": "Gabung ke sekolah Anda", "Join your school's workspace": "Gabung ke ruang kerja sekolah Anda", "Joined.": "Berhasil bergabung.", "Just now": "Baru saja", "Keep me signed in": "Biarkan saya tetap masuk", "Key counts for the current academic year.": "Angka utama untuk tahun ajaran berjalan.", "Lab technician": "Teknisi lab", "Language": "Bahasa", "Largest class": "Kelas terbesar", "Level": "Jenjang", "Librarian": "Pustakawan", "Library": "Perpustakaan", "Line chart of students by year": "Grafik garis siswa per tahun", "Main": "Utama", "Maintain the records behind every statistic and report.": "Kelola data di balik setiap statistik dan laporan.", "Male": "Laki-laki", "Mathematics": "Matematika", "More": "Lainnya", "Must be after the start date.": "Harus setelah tanggal mulai.", "NIP": "NIP", "NIS": "NIS", "NIP must be 8 to 18 digits.": "NIP harus 8 sampai 18 digit.", "NIS must be 6 to 10 digits.": "NIS harus 6 sampai 10 digit.", "NPSN": "NPSN", "NPSN (school number)": "NPSN (nomor sekolah)", "NPSN must be exactly 8 digits.": "NPSN harus tepat 8 digit.", "Name": "Nama", "Needs repair": "Perlu perbaikan", "Not available yet": "Belum tersedia", "Not available yet.": "Belum tersedia.", "Needs the server export service": "Belum tersedia", "New here?": "Baru di sini?", "New password": "Kata sandi baru", "New school?": "Sekolah baru?", "New students": "Siswa baru", "New students by entry year": "Siswa baru per tahun masuk", "Next page": "Halaman berikutnya", "Previous page": "Halaman sebelumnya", "No attendance source linked": "Belum ada sumber absensi terhubung", "No classes": "Belum ada kelas", "No classes yet": "Belum ada kelas", "No entry years yet": "Belum ada tahun masuk", "No records": "Belum ada data", "No teachers": "Belum ada guru", "No teachers yet": "Belum ada guru", "No teachers on record": "Belum ada data guru", "No classes on record": "Belum ada data kelas", "None": "Belum ada", "Not allowed": "Tidak diizinkan", "Not connected": "Belum terhubung", "Not set": "Belum diatur", "Nothing to analyse yet": "Belum ada yang dianalisis", "Odd semester": "Semester ganjil", "Office phone": "Telepon kantor", "On leave": "Cuti", "One verified source of truth for your school's data": "Satu sumber data terverifikasi untuk sekolah Anda", "Open analytics": "Buka analitik", "Open institutional data": "Buka data institusi", "Operating indicators from available records. Academic results are not part of this dataset.": "Indikator operasional dari data yang ada. Hasil akademik tidak termasuk dalam data ini.", "Outdoor": "Luar ruangan", "PDF": "PDF", "PDF (needs server)": "PDF (perlu server)", "PDF and Excel export is not available yet.": "Ekspor PDF dan Excel belum tersedia.", "PDF and Excel export is not available yet. You can preview each report and copy it as CSV.": "Ekspor PDF dan Excel belum tersedia. Anda bisa melihat pratinjau tiap laporan dan menyalinnya sebagai CSV.", "PE": "Olahraga", "Password": "Kata sandi", "Password must be at least 8 characters.": "Kata sandi minimal 8 karakter.", "Passwords do not match.": "Kata sandi tidak sama.", "Permanent": "Tetap", "Permission": "Izin", "Phone": "Telepon", "Please confirm": "Mohon konfirmasi", "Population growth, class distribution and student-to-teacher ratio, read from the records you maintain.": "Pertumbuhan populasi, sebaran kelas, dan rasio siswa terhadap guru, dibaca dari data yang Anda kelola.", "Preferences saved.": "Preferensi disimpan.", "Preview": "Pratinjau", "Product preview": "Pratinjau produk", "Province": "Provinsi", "Recent activity": "Aktivitas terbaru", "Record added.": "Data ditambahkan.", "Record deleted.": "Data dihapus.", "Changes saved.": "Perubahan disimpan.", "Register a new institution": "Daftarkan institusi baru", "Register institution": "Daftarkan institusi", "Register your institution": "Daftarkan institusi Anda", "Registered. Check your email to verify your address.": "Pendaftaran berhasil. Cek email Anda untuk memverifikasi alamat.", "Registration number and contact check": "Pemeriksaan nomor registrasi dan kontak", "Religion": "Agama", "Reports": "Laporan", "Required columns": "Kolom wajib", "Required.": "Wajib diisi.", "Resend email": "Kirim ulang email", "Reset your password": "Atur ulang kata sandi Anda", "Revoke": "Cabut", "Remove": "Hapus", "Role": "Peran", "Role definitions are fixed. They are enforced by the database security rules, not only by this interface.": "Definisi peran bersifat tetap. Peran ditegakkan oleh aturan keamanan database, bukan hanya oleh tampilan ini.", "Roles and permissions": "Peran dan izin", "Room": "Ruang", "Rows": "Baris", "Rows per page in data tables": "Baris per halaman pada tabel data", "Sample data": "Data contoh", "Save changes": "Simpan perubahan", "Save preferences": "Simpan preferensi", "Saved.": "Tersimpan.", "School Administrator": "Administrator Sekolah", "School Owner": "Pemilik Sekolah", "School Owner, Administrator, Data Manager and Viewer, each limited to what their job requires.": "Pemilik Sekolah, Administrator, Pengelola Data, dan Pembaca, masing-masing dibatasi sesuai kebutuhan tugasnya.", "School name": "Nama sekolah", "Science": "IPA", "Search": "Cari", "Security": "Keamanan", "Send reset link": "Kirim tautan reset", "Set the active academic year": "Atur tahun ajaran aktif", "Set up your school": "Siapkan sekolah Anda", "Settings": "Pengaturan", "Setup complete.": "Pengaturan selesai.", "Sign in": "Masuk", "Sign in to continue to your workspace.": "Masuk untuk melanjutkan ke ruang kerja Anda.", "Sign in to join": "Masuk untuk bergabung", "Sign in to your school workspace": "Masuk ke ruang kerja sekolah Anda", "Sign out": "Keluar", "Signed out.": "Anda sudah keluar.", "Since": "Sejak", "Smallest class": "Kelas terkecil", "Social Studies": "IPS", "Staff": "Staf", "Staff, contract": "Staf, kontrak", "Staff, permanent": "Staf, tetap", "Staff-to-teacher": "Staf terhadap guru", "Staff-to-teacher ratio": "Rasio staf terhadap guru", "Start": "Mulai", "Status": "Status", "Step 1 of 3": "Langkah 1 dari 3", "Step 2 of 3": "Langkah 2 dari 3", "Step 3 of 3": "Langkah 3 dari 3", "Step 1 of 3. You can change this later in Settings.": "Langkah 1 dari 3. Anda bisa mengubahnya nanti di Pengaturan.", "Step 2 of 3. Reports and growth statistics group records by academic year.": "Langkah 2 dari 3. Laporan dan statistik pertumbuhan mengelompokkan data berdasarkan tahun ajaran.", "Step 3 of 3. Optional. EduCore does not send email yet, so you get a link to share.": "Langkah 3 dari 3. Opsional. EduCore belum mengirim email, jadi Anda mendapat tautan untuk dibagikan.", "Still waiting for verification.": "Masih menunggu verifikasi.", "Student and teacher data is visible only to signed-in members of your school.": "Data siswa dan guru hanya terlihat oleh anggota sekolah Anda yang sudah masuk.", "Student statistics report": "Laporan statistik siswa", "Student-to-teacher ratio": "Rasio siswa terhadap guru", "Students": "Siswa", "students": "siswa", "Students on leave or transferred": "Siswa cuti atau pindah", "Students on leave or transferred are excluded.": "Siswa yang cuti atau pindah tidak dihitung.", "Students on record, grouped by the year they entered": "Siswa yang tercatat, dikelompokkan berdasarkan tahun masuk", "Students, teachers, staff, classes and facilities in one structured register with validation, import and export.": "Siswa, guru, staf, kelas, dan fasilitas dalam satu daftar terstruktur dengan validasi, impor, dan ekspor.", "Subject": "Mata pelajaran", "Submit for verification": "Ajukan verifikasi", "Teacher and staff": "Guru dan staf", "Teacher statistics report": "Laporan statistik guru", "Teachers": "Guru", "Teachers by subject": "Guru per mata pelajaran", "Teachers by subject and employment type.": "Guru per mata pelajaran dan status kepegawaian.", "Teachers, civil servant": "Guru, PNS", "Teachers, contract": "Guru, kontrak", "Teaching since (year)": "Mengajar sejak (tahun)", "Term": "Semester", "They open the link, register with that email, verify it, then join.": "Mereka membuka tautan, mendaftar dengan email itu, memverifikasinya, lalu bergabung.", "This workspace has no records yet. Add records or import a CSV in Institutional data and the statistics below will fill in.": "Ruang kerja ini belum punya data. Tambahkan data atau impor CSV di Data institusi, maka statistik di bawah akan terisi.", "Three short steps before your dashboard opens.": "Tiga langkah singkat sebelum dasbor terbuka.", "Toggle theme": "Ganti tema", "Total": "Total", "Transferred": "Pindah", "Treasurer": "Bendahara", "Trends and distribution calculated from the records in Institutional data.": "Tren dan sebaran yang dihitung dari data di Data institusi.", "Try a different search or clear the filter.": "Coba pencarian lain atau hapus filter.", "Two-factor authentication": "Autentikasi dua faktor", "Type": "Jenis", "Units": "Unit", "Update password": "Perbarui kata sandi", "Upload a CSV with this header row. Every row is validated, and rows with errors are skipped. Valid rows are saved to your school's database.": "Unggah CSV dengan baris header ini. Setiap baris divalidasi, dan baris yang salah dilewati. Baris yang valid disimpan ke database sekolah Anda.", "Use at least 8 characters with a letter and a number.": "Gunakan minimal 8 karakter dengan huruf dan angka.", "Use at least 8 characters.": "Gunakan minimal 8 karakter.", "Use grade and letter, for example 7A.": "Gunakan tingkat dan huruf, misalnya 7A.", "Use the email address your invitation was sent to.": "Gunakan alamat email tujuan undangan Anda.", "Use the email address your school administrator registered.": "Gunakan alamat email yang didaftarkan administrator sekolah Anda.", "Use the format 2026/2027 with consecutive years.": "Gunakan format 2026/2027 dengan tahun berurutan.", "Use your school or official institutional address.": "Gunakan alamat email sekolah atau institusi resmi.", "User": "Pengguna", "User management": "Manajemen pengguna", "Users": "Pengguna", "Value": "Nilai", "Verification in progress": "Verifikasi sedang berjalan", "Verified institutions": "Institusi terverifikasi", "Verified. Contact support to change.": "Terverifikasi. Hubungi dukungan untuk mengubah.", "View dashboard & analytics": "Lihat dasbor & analitik", "View institutional data": "Lihat data institusi", "View log": "Lihat log", "Viewer": "Pembaca", "We are reviewing your NPSN and contact details. This usually takes 1 to 2 working days.": "Kami sedang memeriksa NPSN dan data kontak Anda. Biasanya memakan waktu 1 sampai 2 hari kerja.", "We check your registration number and contact details.": "Kami memeriksa nomor registrasi dan data kontak Anda.", "We confirm every institution before opening a workspace, so student data is only held for real schools.": "Kami memastikan setiap institusi sebelum membuka ruang kerja, sehingga data siswa hanya disimpan untuk sekolah yang nyata.", "We confirm every institution before opening a workspace.": "Kami memastikan setiap institusi sebelum membuka ruang kerja.", "We received your school details.": "Kami sudah menerima data sekolah Anda.", "We will send reset instructions to your email.": "Kami akan mengirim petunjuk reset ke email Anda.", "Work email": "Email kerja", "Working since (year)": "Bekerja sejak (tahun)", "Workspace": "Ruang kerja", "Workspace activated": "Ruang kerja aktif", "Year end": "Akhir tahun", "Year start": "Awal tahun", "You can add and edit records, import and export data, and generate reports.": "Anda dapat menambah dan mengubah data, impor dan ekspor data, serta membuat laporan.", "You can view data, analytics and reports.": "Anda dapat melihat data, analitik, dan laporan.", "You can complete school setup.": "Anda dapat menyelesaikan pengaturan sekolah.", "You finish a short setup, then invite your team.": "Anda menyelesaikan pengaturan singkat, lalu mengundang tim.", "Your access": "Akses Anda", "Your email is not verified yet.": "Email Anda belum terverifikasi.", "Your full name": "Nama lengkap Anda", "Your school's data, in one place": "Data sekolah Anda, di satu tempat", "Verify your email": "Verifikasi email Anda", "Reload": "Muat ulang", "Cannot reach the database": "Tidak dapat terhubung ke database", "Check your internet connection and reload the page.": "Periksa koneksi internet Anda lalu muat ulang halaman.", "Header copied.": "Header disalin.", "Link copied.": "Tautan disalin.", "Invitation link copied.": "Tautan undangan disalin.", "Verification email sent.": "Email verifikasi terkirim.", "Role updated.": "Peran diperbarui.", "Password updated.": "Kata sandi diperbarui.", "Report copied as CSV.": "Laporan disalin sebagai CSV.", "You do not have permission for this action.": "Anda tidak punya izin untuk tindakan ini.", "Network error. Check your connection and try again.": "Kesalahan jaringan. Periksa koneksi Anda lalu coba lagi.", "Something went wrong. Please try again.": "Terjadi kesalahan. Silakan coba lagi.", "Too many attempts. Wait a few minutes and try again.": "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.", "Password is too weak. Use at least 8 characters.": "Kata sandi terlalu lemah. Gunakan minimal 8 karakter.", "An account with this email already exists. Sign in instead.": "Sudah ada akun dengan email ini. Silakan masuk.", "This person already has an account here.": "Orang ini sudah punya akun di sini.", "Current password is incorrect.": "Kata sandi saat ini salah.", "This NPSN is already registered or the registration was rejected. Contact support if this is your school.": "NPSN ini sudah terdaftar atau pendaftaran ditolak. Hubungi dukungan jika ini sekolah Anda.", "Completed school setup": "Menyelesaikan pengaturan sekolah", "Updated institution profile": "Memperbarui profil institusi", "Bahasa diubah ke Indonesia.": "Bahasa diubah ke Indonesia.", "Remove access for": "Hapus akses untuk", "Revoke the invitation for": "Cabut undangan untuk", "Send this link to": "Kirim tautan ini ke", "Not available": "Tidak tersedia"};
+const IDX=[];
+function tr(s){
+ if(LANG!=='id')return s;
+ const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2];
+ if(!core)return s;
+ if(Object.prototype.hasOwnProperty.call(ID,core))return m[1]+ID[core]+m[3];
+ for(const [re,fn] of IDX){const x=core.match(re);if(x)return m[1]+fn(...x)+m[3]}
+ return s}
+
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+const lc=w=>tr(cap(w)).toLowerCase();
+const NOUN={student:'siswa',teacher:'guru','staff member':'staf',class:'kelas',facility:'fasilitas'};
+const AREAS='Students|Teachers|Staff|Classes|Facilities|Users|Settings|Reports';
+const COLL='students|teachers|staff|classes|facilities';
+IDX.push(
+ [/^(\d+) on contract$/,(m,n)=>`${n} kontrak`],
+ [/^(\d+) on record$/,(m,n)=>`${n} tercatat`],
+ [/^(\d+) and (\d+) students$/,(m,a,b)=>`${a} dan ${b} siswa`],
+ [/^(\d+) imported$/,(m,n)=>`${n} diimpor`],
+ [/^, (\d+) skipped\.$/,(m,n)=>`, ${n} dilewati.`],
+ [/^(\d+) records$/,(m,n)=>`${n} data`],
+ [/^(\d+) records saved\.$/,(m,n)=>`${n} data disimpan.`],
+ [/^(\d+) rows copied as CSV\.$/,(m,n)=>`${n} baris disalin sebagai CSV.`],
+ [/^(\d+) to (\d+) of (\d+)$/,(m,a,b,c)=>`${a} sampai ${b} dari ${c}`],
+ [/^(\d+) of (\d+)$/,(m,a,b)=>`${a} dari ${b}`],
+ [/^Avg ([\d.]+) per class$/,(m,x)=>`Rata-rata ${x} per kelas`],
+ [/^Ratio 1 : ([\d.]+)$/,(m,x)=>`Rasio 1 : ${x}`],
+ [/^(\d+)% female$/,(m,n)=>`${n}% perempuan`],
+ [/^Academic year (.+)$/,(m,x)=>`Tahun ajaran ${x}`],
+ [/^(.+) · Academic year (.+)$/,(m,a,b)=>`${a} · Tahun ajaran ${b}`],
+ [/^Institutional overview for academic year (.+)$/,(m,x)=>`Ringkasan institusi untuk tahun ajaran ${x}`],
+ [/^Institutional overview$/,()=>'Ringkasan institusi'],
+ [/^Verifying (.+)$/,(m,x)=>`Memverifikasi ${x}`],
+ [/^Page (\d+) of (\d+)$/,(m,a,b)=>`Halaman ${a} dari ${b}`],
+ [new RegExp(`^All (${COLL}) \\((\\d+)\\)$`),(m,x,n)=>`Semua ${lc(x)} (${n})`],
+ [/^Current search and filter \((\d+)\)$/,(m,n)=>`Pencarian dan filter saat ini (${n})`],
+ [new RegExp(`^Search (${COLL})$`),(m,x)=>`Cari ${lc(x)}`],
+ [new RegExp(`^Export (${COLL})$`),(m,x)=>`Ekspor ${lc(x)}`],
+ [new RegExp(`^Import (${COLL})$`),(m,x)=>`Impor ${lc(x)}`],
+ [new RegExp(`^No (${COLL}) match$`),(m,x)=>`Tidak ada ${lc(x)} yang cocok`],
+ [/^Delete (.+)$/,(m,x)=>`Hapus ${x}`],
+ [/^Edit (.+)$/,(m,x)=>`Ubah ${x}`],
+ [/^Role for (.+)$/,(m,x)=>`Peran untuk ${x}`],
+ [/^Signed in as (.+)\.$/,(m,x)=>`Masuk sebagai ${x}.`],
+ [/^Verify your email address first\. We sent a link to (.+)\.$/,(m,x)=>`Verifikasi alamat email Anda terlebih dahulu. Kami mengirim tautan ke ${x}.`],
+ [/^No invitation was found for (.+)\. Check the code and the email address\.$/,(m,x)=>`Tidak ada undangan untuk ${x}. Periksa kode dan alamat emailnya.`],
+ [/^(Added|Edited|Deleted) (student|teacher|staff member|class|facility) ?(.*)$/,(m,v,n,r)=>`${{Added:'Menambahkan',Edited:'Mengubah',Deleted:'Menghapus'}[v]} ${NOUN[n]} ${r}`.trim()],
+ [new RegExp(`^(Imported|Exported) (\\d+) (${COLL})$`),(m,v,n,x)=>`${v==='Imported'?'Mengimpor':'Mengekspor'} ${n} ${lc(x)}`],
+ [/^Invited (.+)$/,(m,x)=>`Mengundang ${x}`],
+ [/^Removed (.+)$/,(m,x)=>`Menghapus ${x}`],
+ [/^Changed role of (.+) to (.+)$/,(m,a,b)=>`Mengubah peran ${a} menjadi ${tr(b)}`],
+ [/^Updated academic year (.+)$/,(m,x)=>`Memperbarui tahun ajaran ${x}`],
+ [new RegExp(`^(.+) · (${AREAS})$`),(m,a,b)=>`${a} · ${tr(b)}`],
+ [/^(\d+) min ago$/,(m,n)=>`${n} menit lalu`],
+ [/^(\d+) h ago$/,(m,n)=>`${n} jam lalu`],
+ [/^(\d+) d ago$/,(m,n)=>`${n} hari lalu`],
+ [/^Row (\d+): (.+) is invalid$/,(m,n,x)=>`Baris ${n}: ${tr(x)} tidak valid`],
+ [new RegExp(`^from (${COLL})\\? This cannot be undone\\.$`),(m,x)=>`dari ${lc(x)}? Tindakan ini tidak bisa dibatalkan.`],
+ [/^(.+), (Odd|Even) semester$/,(m,a,b)=>`${a}, ${tr(b+' semester')}`]
+);
+const SKIP=/^(SCRIPT|STYLE|TEXTAREA|CODE|INPUT)$/;
+function trNode(n){
+ if(n.nodeType===3){if(!SKIP.test(n.parentNode?n.parentNode.nodeName:'')&&!(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('[translate=no]'))){const t=tr(n.data);if(t!==n.data)n.data=t}return}
+ if(n.nodeType!==1||n.getAttribute('translate')==='no')return;
+ const leaf=SKIP.test(n.nodeName);
+ ['placeholder','aria-label','title','data-l'].forEach(a=>{if(n.hasAttribute(a)){const v=n.getAttribute(a),t=tr(v);if(t!==v)n.setAttribute(a,t)}});
+ if(!leaf)n.childNodes.forEach(trNode)}
+new MutationObserver(ms=>{if(LANG!=='id')return;for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+function setLang(l){
+ LANG=l==='id'?'id':'en';
+ try{localStorage.setItem('educore.lang',LANG)}catch(e){}
+ document.documentElement.lang=LANG;
+ $$('.scrim').forEach(x=>x.remove());
+ render(false);
+ toast(LANG==='id'?'Bahasa diubah ke Indonesia.':'Language set to English.')}
+</script>
+<script>
+
+const busy=(f,on)=>{const b=$('button[type=submit]',f);if(b)b.disabled=on};
+async function attemptJoin(sid){
+ const u=FB.auth.currentUser,key=ek(u.email);
+ const inv=(await FB.get(FB.ref('schools/'+sid+'/invites/'+key))).val();
+ if(!inv)throw {message:'No invitation was found for '+u.email+'. Check the code and the email address.'};
+ await FB.update(FB.ref(),{['schools/'+sid+'/members/'+u.uid]:{name:state.user.name||String(u.email).split('@')[0],email:u.email,role:inv.role,joinedAt:FB.serverTimestamp()},['userSchools/'+u.uid]:sid});
+ try{await FB.remove(FB.ref('schools/'+sid+'/invites/'+key))}catch(e){}
+ state.booting=true;await loadSession(u);state.booting=false;
+}
+root.addEventListener('click',async e=>{const t=e.target;
+ const lg=t.closest('[data-lang]');if(lg){setLang(lg.dataset.lang);return}
+ if(t.closest('#chk')){checkStatus(t.closest('#chk'));return}
+ if(t.closest('[data-copyinv]')){copyText(inviteLink(),'Invitation link copied.');return}
+ if(t.closest('#jm')){e.preventDefault();J.mode=J.mode==='new'?'signin':'new';render();return}
+ if(t.closest('#resend')){try{await FB.sendVerify(FB.auth.currentUser);toast('Verification email sent.')}catch(x){toast(err(x))}return}
+ if(t.closest('#verified')){try{const u=FB.auth.currentUser;await u.reload();await u.getIdToken(true);state.user.verified=u.emailVerified;if(!u.emailVerified)toast('Your email is not verified yet.');render()}catch(x){toast(err(x))}return}
+});
+root.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,id=f.id,v=k=>($('#'+k,f)?.value||'').trim();
+ try{
+ if(id==='f-login'){const be=!validEmail(v('email')),bp=v('pw').length<8;mark(f,'email',be);mark(f,'pw',bp);if(be||bp)return;
+  busy(f,true);state.hold=true;
+  try{const c=await FB.signIn(v('email'),v('pw'));await loadSession(c.user);state.hold=false;curtain(()=>{location.hash='#dashboard';render(true)})}
+  catch(x){state.hold=false;busy(f,false);toast(err(x))}return}
+ if(id==='f-forgot'){const b=!validEmail(v('email'));mark(f,'email',b);if(b)return;try{await FB.sendReset(v('email'))}catch(x){}$('#sent').hidden=false;return}
+ if(id==='f-reg'){const bs=v('sname').length<3,bn=!/^\d{8}$/.test(v('npsn')),bo=v('oname').length<3,be=!validEmail(v('email')),bp=!strongPw(v('pw')),ba=!$('#agree').checked;
+  mark(f,'sname',bs);mark(f,'npsn',bn);mark(f,'oname',bo);mark(f,'email',be);mark(f,'pw',bp);$('#agree-e').style.display=ba?'block':'none';if(bs||bn||bo||be||bp||ba)return;
+  busy(f,true);state.hold=true;let cred=null;
+  try{cred=await FB.createUser(v('email'),v('pw'));const uid=cred.user.uid,sid=FB.push(FB.ref('schools')).key,now=FB.serverTimestamp();
+   await FB.update(FB.ref(),{['schools/'+sid+'/profile']:{name:v('sname'),npsn:v('npsn'),level:$('#level').value,email:v('email'),ownerUid:uid,status:'pending',createdAt:now},['schools/'+sid+'/members/'+uid]:{name:v('oname'),email:v('email'),role:'owner',joinedAt:now},['userSchools/'+uid]:sid,['npsn/'+v('npsn')]:sid});
+   FB.sendVerify(cred.user).catch(()=>{});state.user={name:v('oname')};await loadSession(cred.user);state.hold=false;toast('Registered. Check your email to verify your address.');location.hash='#verify';render(true)}
+  catch(x){state.hold=false;busy(f,false);
+   if(cred&&x&&!/email-already/.test(x.code||'')){try{await FB.deleteUser(cred.user)}catch(y){}resetState();state.booting=false;toast(/PERMISSION/.test(x.code||x.message||'')?'This NPSN is already registered or the registration was rejected. Contact support if this is your school.':err(x))}
+   else toast(err(x))}return}
+ if(id==='f-joinauth'){const nw=J.mode==='new',bc=!v('code'),bn=nw&&v('name').length<2,be=!validEmail(v('email')),bp=nw?!strongPw(v('pw')):v('pw').length<8;
+  mark(f,'code',bc);if(nw)mark(f,'name',bn);mark(f,'email',be);mark(f,'pw',bp);if(bc||bn||be||bp)return;
+  busy(f,true);state.hold=true;
+  try{const c=nw?await FB.createUser(v('email'),v('pw')):await FB.signIn(v('email'),v('pw'));if(nw){FB.sendVerify(c.user).catch(()=>{});state.user={name:v('name')}}
+   state.param=v('code');await loadSession(c.user);if(nw)state.user.name=v('name');state.hold=false;history.replaceState(null,'','#join/'+v('code'));render(true)}
+  catch(x){state.hold=false;busy(f,false);toast(err(x))}return}
+ if(id==='f-join'){const c=v('code');mark(f,'code',!c);if(!c)return;busy(f,true);
+  try{await attemptJoin(c);toast('Joined.');location.hash=state.status==='active'?'#dashboard':'#verify';render(true)}
+  catch(x){busy(f,false);state.booting=false;toast(x&&x.message&&!x.code?x.message:err(x))}return}
+ if(id==='f-setup'){const s=state.setupStep||1;
+  if(s===1){const a=v('sname').length<3,b=!v('city'),c=!v('province');mark(f,'sname',a);mark(f,'city',b);mark(f,'province',c);if(a||b||c)return;
+   await FB.update(R_('profile'),{name:v('sname'),city:v('city'),province:v('province'),phone:v('phone')});state.setupStep=2;render()}
+  else if(s===2){const a=!/^(\d{4})\/(\d{4})$/.test(v('year'))||(+v('year').slice(5)!==+v('year').slice(0,4)+1),b=!v('start'),c=!v('end')||v('end')<=v('start');mark(f,'year',a);mark(f,'start',b);mark(f,'end',c);if(a||b||c)return;
+   await FB.update(R_('profile'),{year:v('year'),sem:$('#sem').value,start:v('start'),end:v('end')});state.setupStep=3;render()}
+  else{const em=v('email'),b=!validEmail(em)||/[#$\[\]\/]/.test(em);mark(f,'email',b);if(b)return;
+   try{await createInvite(em,$('#role').value);$('#email',f).value='';inviteLinkModal(em)}catch(x){toast(x&&x.message&&!x.code?x.message:err(x))}}return}
+ if(id==='s-inst'){const a=v('sname').length<3,b=!v('city'),c=!v('province');mark(f,'sname',a);mark(f,'city',b);mark(f,'province',c);if(a||b||c)return;
+  await FB.update(R_('profile'),{name:v('sname'),phone:v('phone'),address:v('address'),city:v('city'),province:v('province')});addLog('Updated institution profile','Settings');toast('Saved.');return}
+ if(id==='s-year'){const a=!/^(\d{4})\/(\d{4})$/.test(v('year'))||(+v('year').slice(5)!==+v('year').slice(0,4)+1),b=!v('start'),c=!v('end')||v('end')<=v('start');mark(f,'year',a);mark(f,'start',b);mark(f,'end',c);if(a||b||c)return;
+  await FB.update(R_('profile'),{year:v('year'),sem:$('#sem').value,start:v('start'),end:v('end')});addLog('Updated academic year '+v('year'),'Settings');toast('Saved.');return}
+ if(id==='s-pw'){const a=!v('cur'),b=!strongPw(v('pw')),c=v('pw')!==v('pw2')||!v('pw2');mark(f,'cur',a);mark(f,'pw',b);mark(f,'pw2',c);if(a||b||c)return;
+  try{await FB.changePassword(FB.auth.currentUser,v('cur'),v('pw'));f.reset();toast('Password updated.')}catch(x){mark(f,'cur',/credential|password/.test(x.code||''),'Current password is incorrect.');toast(err(x))}return}
+ if(id==='s-acc'){const a=v('uname').length<2;mark(f,'uname',a);if(a)return;
+  await FB.update(R_('members/'+state.user.uid),{name:v('uname')});state.user.name=v('uname');toast('Saved.');render();return}
+ if(id==='s-pref'){D.size=+$('#ps').value;D.page=1;toast('Preferences saved.');if(v('lg')&&v('lg')!==LANG)setLang(v('lg'));return}
+ }catch(x){busy(f,false);toast(err(x))}
+});
+let first=true;
+function start(){
+ FB.onAuth(async u=>{
+  if(state.hold)return;
+  if(!u){resetState();state.booting=false;const was=first;first=false;if(!was&&location.hash!=='#login')location.hash='#login';else render(true);return}
+  state.booting=true;if(first)render();
+  try{await loadSession(u)}catch(x){console.warn(x);toast(err(x))}
+  state.booting=false;first=false;render(true);
+ });
+}
+if(window.FB)start();else window.addEventListener('fb-ready',start,{once:true});
+window.addEventListener('fb-fail',()=>{state.booting=false;$('#root').innerHTML=`<div style="min-height:100vh;display:grid;place-items:center;padding:24px"><div style="max-width:420px"><div class="brand" style="margin-bottom:12px">EduCore</div><h1>Cannot reach the database</h1><p class="muted" style="margin-top:6px">Check your internet connection and reload the page.</p><button class="btn primary" style="margin-top:16px" onclick="location.reload()">Reload</button></div></div>`},{once:true});
+render();
+</script>
